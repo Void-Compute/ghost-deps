@@ -74,6 +74,12 @@ python -m unittest discover -s tests -v
 
 `sha256 = "TBD"` / `url = "TBD"` entries are explicit "not pinned yet" markers.
 The runtime refuses to download them automatically; `check --strict` reports
-them as promotion-gate errors. They may still be present in `stable.toml`
-while a dependency is already installed locally from an earlier manual/legacy
-bootstrap (Ghost detects it through `check = [...]`).
+them as promotion-gate errors. As of 2026-12-19 every artifact in
+`manifest/stable.toml` is pinned (15 dependencies, 22/22 artifacts) and
+`check --strict` passes with zero errors; `candidate.toml` still carries
+unpinned staged versions.
+
+Published repository: `https://github.com/Void-Compute/ghost-deps` (branch
+`main`). The default runtime base URL is
+`https://raw.githubusercontent.com/Void-Compute/ghost-deps/main`; override with
+`GHOST_DEPS_URL` or config `deps.repo`.

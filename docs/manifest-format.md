@@ -27,6 +27,7 @@ usage = "..."                              # human description
 install = "extract"                        # flatten | extract | members | file
 post_install = "..."                       # optional: zluda | oidn | doom
 optional = true                            # missing/failed optional deps only warn
+skip_if = "system-hip"                     # optional: skip artifact when probe already found a system HIP runtime (status present-system)
 prune_variants = false                     # remove non-selected variant paths (below)
 prune_paths = { gfx11 = ["shaders-gfx11"], gfx12 = ["shaders-gfx12"] }  # optional
 check = ["bin/amdhip64.dll"]               # files under target proving an installed copy
@@ -72,6 +73,21 @@ multiarch = { file = "...", sha256 = "...", url = "https://..." }
 - `zluda` — flatten mode: promotes the largest `nvcuda.dll` / `zluda.exe` to target root.
 - `oidn` — flatten mode: copies the largest `OpenImageDenoise.dll` to `LibOpenImageDenoise.dll` and sibling DLLs next to it.
 - `doom` — flatten mode: promotes `chocolate-doom.exe` to target root.
+- `opennr` — moves OpenNR payload folders into Ghost's layout:
+  `opennr-rr.<rest>/` → `opennr-rr/<rest with dots as folders>/` (e.g.
+  `opennr-rr.aco.gfx1200.openrr-d3d12-v1/` → `opennr-rr/aco/gfx1200/openrr-d3d12-v1/`;
+  `opennr-rr.shaders-gfx11/` → `opennr-rr/shaders-gfx11/`), while
+  `OpenNrRrRuntime.dll` stays at the target root (`.ghost/nvngx`).
+
+### Runtime conditions
+
+- `skip_if = "system-hip"`: if the capability probe found a system HIP
+  runtime (`amdhip64*.dll`), the artifact is not downloaded; status is
+  `present-system` with provenance `system-hip`. `rocm-core` uses this so a
+  host that already has the HIP SDK does not fetch a multi-gigabyte tarball.
+- A single-variant artifact is only chosen as a fallback when the GFX target
+  is unknown. With a known GFX target, a pack for a different family (for
+  example `opennr-rr-gfx11` on a gfx12 card) is not selected.
 
 ### Selection and fetching
 

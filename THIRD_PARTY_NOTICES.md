@@ -14,9 +14,12 @@ artifact hashes the runtime verifies before installing.
 | `hipify` | amd-develop | MIT | https://github.com/ROCm/HIPIFY | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 |
 | `oidn` | 2.5.1 | Apache-2.0 | https://github.com/RenderKit/oidn/releases/tag/v2.5.1 | no | RX 7800 XT / Adrenalin 26.x / Windows 11 |
 | `slang-glslang` | 2026.22.1 | Apache-2.0 WITH LLVM-exception | https://github.com/shader-slang/slang/releases/tag/v2026.22.1 | no | RX 7800 XT / Adrenalin 26.x / Windows 11 |
-| `optiscaler-opennr` | 0.9.4-final | GPL-3.0-only | https://github.com/optiscaler/OptiScaler/releases/tag/v0.9.4 | yes | - |
-| `opennr-rr` | 0.1.8 | GPL-3.0-or-later | https://github.com/zmodelerlover/OpenNR-Installer/releases | yes | - |
-| `lmxxf-modules` | 0.45 | LicenseRef-lmxxf-Upstream | https://github.com/lmxxf/dlss5-on-amd-9070xt-porting | yes | - |
+| `optiscaler-opennr` | 0.7.1-opennr | GPL-3.0-only | https://github.com/MatheusFerreiraS/OpenNR-OptiScaler/releases/tag/v0.7.1-opennr | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.7.1-opennr hashes) |
+| `opennr-rr` | 0.1.8 | GPL-3.0-or-later | https://github.com/zmodelerlover/OpenNR-Installer | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.1.8 hashes) |
+| `opennr-rr-gfx11` | 0.1.8 | GPL-3.0-or-later | https://github.com/zmodelerlover/OpenNR-Installer | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.1.8 hashes) |
+| `opennr-dlssd` | 310.9.1 | LicenseRef-NVIDIA-DLSS | https://huggingface.co/datasets/zmodelerlover/amd-nr | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 310.9.1 hash) |
+| `lmxxf-runtime` | 0.7.0-opennr | MIT | https://github.com/lmxxf/dlss5-on-amd-9070xt-porting | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.7.0-opennr hashes) |
+| `lmxxf-gfx1200` | 0.6.8-opennr | MIT | https://github.com/lmxxf/dlss5-on-amd-9070xt-porting | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.6.8-opennr hashes) |
 | `perl` | 5.42.3.1 | Artistic-1.0-Perl OR GPL-1.0-or-later | https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/tag/SP_54231_64bit | yes | - |
 | `doom` | 3.0.1 | GPL-2.0-or-later | https://github.com/chocolate-doom/chocolate-doom/releases/tag/chocolate-doom-3.0.1 | yes | - |
 | `doom-wad` | 1.9 | LicenseRef-Doom-Shareware | https://github.com/Daivuk/PureDOOM | yes | - |
@@ -45,15 +48,15 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/ROCm/TheRock/releases/tag/therock-10.2
 - **Commit:** n/a
 - **Ghost target:** `.ghost/rocm`
-- **Usage:** HIP runtime (amdhip64) and ROCm core runtime for hosts without a system HIP SDK
+- **Usage:** TheRock/ROCm 10.2.0 runtime distribution (HIP runtime + tools) for hosts without a system HIP SDK
 - **Optional:** yes
 - **Patches:** none
 - **Artifacts:**
-  - `windows.gfx103X` — file `therock-dist-windows-gfx103X-all-10.2.0.tar.gz`, SHA-256 `TBD`, URL TBD
-  - `windows.gfx110X` — file `therock-dist-windows-gfx110X-all-10.2.0.tar.gz`, SHA-256 `TBD`, URL TBD
-  - `windows.gfx1151` — file `therock-dist-windows-gfx1151-10.2.0.tar.gz`, SHA-256 `TBD`, URL TBD
-  - `windows.gfx120X` — file `therock-dist-windows-gfx120X-all-10.2.0.tar.gz`, SHA-256 `TBD`, URL TBD
-  - `linux.multiarch` — file `therock-dist-linux-multiarch-10.2.0.tar.gz`, SHA-256 `TBD`, URL TBD
+  - `windows.gfx103X` — file `therock-dist-windows-gfx103X-all-10.2.0.tar.gz`, SHA-256 `c24043260f4890bbab3dbd922dc9f7e0910f05d359d293dfbfaf9d2cdbf789a5`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx103X-all-10.2.0.tar.gz
+  - `windows.gfx110X` — file `therock-dist-windows-gfx110X-all-10.2.0.tar.gz`, SHA-256 `c83ed503b77ab8aa72116d5c9236cdec387d2c7ebf4dbde8bcd90676f7e458e1`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx110X-all-10.2.0.tar.gz
+  - `windows.gfx1151` — file `therock-dist-windows-gfx1151-10.2.0.tar.gz`, SHA-256 `aced4ff1733a08992140de463276512b27fb4ec0d4602a5e50e91fabd36df109`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx1151-10.2.0.tar.gz
+  - `windows.gfx120X` — file `therock-dist-windows-gfx120X-all-10.2.0.tar.gz`, SHA-256 `59a4485e6800656e2d4f964c1e043d7ddeb53a49418fbfdae70d216af151361c`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx120X-all-10.2.0.tar.gz
+  - `linux.multiarch` — file `therock-dist-linux-multiarch-10.2.0.tar.gz`, SHA-256 `6ac0b54de1a410b9727c37607c4c2cb6b4795c3db0a9b01393bccc8d8d01e87b`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-linux-multiarch-10.2.0.tar.gz
 
 ### hipify amd-develop
 
@@ -96,47 +99,83 @@ artifact hashes the runtime verifies before installing.
 - **Artifacts:**
   - `windows.x64` — file `slang-2026.22.1-windows-x86_64.zip`, SHA-256 `e72344f7b0323cec8b039c534caaf4680e7ba629489fc796ea4c7f7adb7deb68`, URL https://github.com/shader-slang/slang/releases/download/v2026.22.1/slang-2026.22.1-windows-x86_64.zip
 
-### optiscaler-opennr 0.9.4-final
+### optiscaler-opennr 0.7.1-opennr
 
 - **License (SPDX):** `GPL-3.0-only`
 - **Copyright:** See upstream project and bundled license files
-- **Upstream source:** https://github.com/optiscaler/OptiScaler/releases/tag/v0.9.4
+- **Upstream source:** https://github.com/MatheusFerreiraS/OpenNR-OptiScaler/releases/tag/v0.7.1-opennr
 - **Commit:** n/a
 - **Ghost target:** `.ghost/nvngx`
-- **Usage:** OptiScaler/OpenNR core (OptiScaler.dll, OpenNrRrRuntime.dll, FSR/XeSS runtimes)
+- **Usage:** OpenNR OptiScaler fork core (OptiScaler.dll, FSR/XeSS runtimes, configs)
 - **Optional:** yes
 - **Patches:** none
 - **Artifacts:**
-  - `windows.x64` — file `Optiscaler_0.9.4-final.20260718._MM.7z`, SHA-256 `TBD`, URL https://github.com/optiscaler/OptiScaler/releases/download/v0.9.4/Optiscaler_0.9.4-final.20260718._MM.7z
+  - `windows.x64` — file `OptiScaler-0.7.1-opennr.zip`, SHA-256 `a624b85acbfb448798ffe5b8d8d7568c7af047571a36fe32fa3a0e1df2194d14`, URL https://github.com/MatheusFerreiraS/OpenNR-OptiScaler/releases/download/v0.7.1-opennr/OptiScaler-0.7.1-opennr.zip
 
 ### opennr-rr 0.1.8
 
 - **License (SPDX):** `GPL-3.0-or-later`
 - **Copyright:** See upstream project and bundled license files
-- **Upstream source:** https://github.com/zmodelerlover/OpenNR-Installer/releases
+- **Upstream source:** https://github.com/zmodelerlover/OpenNR-Installer
 - **Commit:** n/a
-- **Ghost target:** `.ghost/nvngx/opennr-rr`
-- **Usage:** OpenNR Ray Reconstruction runtime and per-GFX shader/kernel packs
+- **Ghost target:** `.ghost/nvngx`
+- **Usage:** OpenRR ray-reconstruction runtime (OpenNrRrRuntime.dll) and base shader/ACO kernel sets
 - **Optional:** yes
 - **Patches:** none
 - **Artifacts:**
-  - `windows.gfx11` — file `opennr-rr-0.1.8-gfx11.tar.gz`, SHA-256 `TBD`, URL TBD
-  - `windows.gfx12` — file `opennr-rr-0.1.8-gfx12.tar.gz`, SHA-256 `TBD`, URL TBD
-  - `linux.multiarch` — file `opennr-rr-0.1.8-linux.tar.gz`, SHA-256 `TBD`, URL TBD
+  - `windows.x64` — file `openrr-0.1.8.zip`, SHA-256 `5c97d3d7a59cfbd94120a24480be25036fac12c7445dda2a4b6c8c01bf7485c5`, URL https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-0.1.8.zip
 
-### lmxxf-modules 0.45
+### opennr-rr-gfx11 0.1.8
 
-- **License (SPDX):** `LicenseRef-lmxxf-Upstream`
+- **License (SPDX):** `GPL-3.0-or-later`
+- **Copyright:** See upstream project and bundled license files
+- **Upstream source:** https://github.com/zmodelerlover/OpenNR-Installer
+- **Commit:** n/a
+- **Ghost target:** `.ghost/nvngx`
+- **Usage:** OpenRR per-GFX kernel pack for RDNA3 / gfx11 (opennr-rr/shaders-gfx11)
+- **Optional:** yes
+- **Patches:** none
+- **Artifacts:**
+  - `windows.gfx11` — file `openrr-gfx11-0.1.8.zip`, SHA-256 `96b86bdb2b494715f6d7017287c12ec12a5745ac8edddba602f857749d0a9f94`, URL https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-gfx11-0.1.8.zip
+
+### opennr-dlssd 310.9.1
+
+- **License (SPDX):** `LicenseRef-NVIDIA-DLSS`
+- **Copyright:** See upstream project and bundled license files
+- **Upstream source:** https://huggingface.co/datasets/zmodelerlover/amd-nr
+- **Commit:** n/a
+- **Ghost target:** `.ghost/nvngx/opennr-rr`
+- **Usage:** NVIDIA nvngx_dlssd.dll 310.9.1 needed by OpenRR to build its network (fetched, never redistributed by Ghost)
+- **Optional:** yes
+- **Patches:** none
+- **Artifacts:**
+  - `windows.x64` — file `nvngx_dlssd.dll`, SHA-256 `4bc7ea5fcb2f32cf86bc2cb072e8d2860914a0be511cbdcb2fc206c1d9d83b80`, URL https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr-dlssd/310.9.1/nvngx_dlssd.dll
+
+### lmxxf-runtime 0.7.0-opennr
+
+- **License (SPDX):** `MIT`
 - **Copyright:** See upstream project and bundled license files
 - **Upstream source:** https://github.com/lmxxf/dlss5-on-amd-9070xt-porting
 - **Commit:** n/a
 - **Ghost target:** `.ghost/nvngx`
-- **Usage:** lmxxf DLSS neural-rendering hsaco modules for RDNA3/RDNA4
+- **Usage:** lmxxf DLSS neural-rendering runtime (LmxxfNrRuntime.dll), base hsaco modules and shaders
 - **Optional:** yes
 - **Patches:** none
 - **Artifacts:**
-  - `windows.gfx11` — file `lmxxf-modules-0.45.tar.gz`, SHA-256 `TBD`, URL TBD
-  - `windows.gfx12` — file `lmxxf-modules-gfx1200-0.45.tar.gz`, SHA-256 `TBD`, URL TBD
+  - `windows.x64` — file `lmxxf-runtime-0.7.0-opennr.zip`, SHA-256 `99936fb7ef536000997b3aef5766cef37f787c2b291582ec98b0e30dbddd5943`, URL https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/lmxxf-runtime/0.7.0-opennr/lmxxf-runtime-0.7.0-opennr.zip
+
+### lmxxf-gfx1200 0.6.8-opennr
+
+- **License (SPDX):** `MIT`
+- **Copyright:** See upstream project and bundled license files
+- **Upstream source:** https://github.com/lmxxf/dlss5-on-amd-9070xt-porting
+- **Commit:** n/a
+- **Ghost target:** `.ghost/nvngx`
+- **Usage:** lmxxf per-GFX hsaco modules for RDNA4 / gfx12 (lmxxf-modules-gfx1200)
+- **Optional:** yes
+- **Patches:** none
+- **Artifacts:**
+  - `windows.gfx12` — file `lmxxf-gfx1200-0.6.8-opennr.zip`, SHA-256 `757b1badefe91b7538ba719b41cd52442993350cd45ef192aa69df4916237725`, URL https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/lmxxf-gfx1200/0.6.8-opennr/lmxxf-gfx1200-0.6.8-opennr.zip
 
 ### perl 5.42.3.1
 
@@ -149,7 +188,7 @@ artifact hashes the runtime verifies before installing.
 - **Optional:** yes
 - **Patches:** none
 - **Artifacts:**
-  - `windows.x64` — file `strawberry-perl-5.42.3.1-64bit-portable.zip`, SHA-256 `TBD`, URL https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54231_64bit/strawberry-perl-5.42.3.1-64bit-portable.zip
+  - `windows.x64` — file `strawberry-perl-5.42.3.1-64bit-portable.zip`, SHA-256 `6a081a811781c30aca51dbc036afd93092af91e3297901f02c17043795a10690`, URL https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54231_64bit/strawberry-perl-5.42.3.1-64bit-portable.zip
 
 ### doom 3.0.1
 

@@ -24,7 +24,10 @@ EXPECTED_DEPS = {
     "slang-glslang",
     "optiscaler-opennr",
     "opennr-rr",
-    "lmxxf-modules",
+    "opennr-rr-gfx11",
+    "opennr-dlssd",
+    "lmxxf-runtime",
+    "lmxxf-gfx1200",
     "perl",
     "doom",
     "doom-wad",
@@ -53,12 +56,13 @@ class ManifestTests(unittest.TestCase):
         errors, _ = gd.validate(self.stable, strict=False)
         self.assertEqual(errors, [])
 
-    def test_unpinned_stable_entries_are_reported(self):
-        # Stable still carries deferred upstreams with sha256 = TBD. They must
-        # never be auto-downloadable at runtime (Rust resolver enforces this)
-        # and strict promotion must fail until hashes are pinned.
-        warnings = gd.validate(self.stable, strict=False)[1]
-        self.assertTrue(any("sha256 is not pinned" in w for w in warnings))
+    def test_stable_is_fully_pinned_and_passes_strict(self):
+        # Every stable artifact must have a pinned sha256 + URL; the promotion
+        # gate (check --strict) must pass with zero errors.
+        errors, warnings = gd.validate(self.stable, strict=True)
+        self.assertEqual(errors, [])
+        self.assertFalse(any("sha256 is not pinned" in w for w in warnings))
+        self.assertFalse(any("url is not pinned" in w for w in warnings))
 
     def test_candidate_manifest_is_valid_but_not_promoted(self):
         errors, warnings = gd.validate(self.candidate, strict=False)
@@ -75,6 +79,15 @@ class ManifestTests(unittest.TestCase):
             ("oidn", "linux", "x64"),
             ("slang-glslang", "windows", "x64"),
             ("doom", "windows", "x86"),
+            ("optiscaler-opennr", "windows", "x64"),
+            ("opennr-rr", "windows", "x64"),
+            ("opennr-rr-gfx11", "windows", "gfx11"),
+            ("opennr-dlssd", "windows", "x64"),
+            ("lmxxf-runtime", "windows", "x64"),
+            ("lmxxf-gfx1200", "windows", "gfx12"),
+            ("perl", "windows", "x64"),
+            ("rocm-core", "windows", "gfx110X"),
+            ("rocm-core", "linux", "multiarch"),
         ]:
             art = by_name[name]["artifacts"][platform][variant]
             self.assertTrue(gd.is_pinned(art["sha256"]), f"{name} {platform}.{variant} not pinned")

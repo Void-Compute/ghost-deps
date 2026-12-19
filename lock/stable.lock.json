@@ -17,6 +17,7 @@
       "optional": false,
       "install": "flatten",
       "post_install": "zluda",
+      "skip_if": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11"
@@ -50,10 +51,11 @@
       "license": "MIT AND Apache-2.0",
       "target": ".ghost/rocm",
       "abi": "hip-7.17",
-      "usage": "HIP runtime (amdhip64) and ROCm core runtime for hosts without a system HIP SDK",
+      "usage": "TheRock/ROCm 10.2.0 runtime distribution (HIP runtime + tools) for hosts without a system HIP SDK",
       "optional": true,
       "install": "extract",
       "post_install": null,
+      "skip_if": "system-hip",
       "env": {
         "HIP_PATH": "{target}",
         "ROCM_PATH": "{target}"
@@ -63,40 +65,40 @@
         "windows": {
           "gfx103X": {
             "file": "therock-dist-windows-gfx103X-all-10.2.0.tar.gz",
-            "sha256": "TBD",
-            "url": "TBD",
+            "sha256": "c24043260f4890bbab3dbd922dc9f7e0910f05d359d293dfbfaf9d2cdbf789a5",
+            "url": "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx103X-all-10.2.0.tar.gz",
             "format": null,
-            "pinned": false
+            "pinned": true
           },
           "gfx110X": {
             "file": "therock-dist-windows-gfx110X-all-10.2.0.tar.gz",
-            "sha256": "TBD",
-            "url": "TBD",
+            "sha256": "c83ed503b77ab8aa72116d5c9236cdec387d2c7ebf4dbde8bcd90676f7e458e1",
+            "url": "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx110X-all-10.2.0.tar.gz",
             "format": null,
-            "pinned": false
+            "pinned": true
           },
           "gfx1151": {
             "file": "therock-dist-windows-gfx1151-10.2.0.tar.gz",
-            "sha256": "TBD",
-            "url": "TBD",
+            "sha256": "aced4ff1733a08992140de463276512b27fb4ec0d4602a5e50e91fabd36df109",
+            "url": "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx1151-10.2.0.tar.gz",
             "format": null,
-            "pinned": false
+            "pinned": true
           },
           "gfx120X": {
             "file": "therock-dist-windows-gfx120X-all-10.2.0.tar.gz",
-            "sha256": "TBD",
-            "url": "TBD",
+            "sha256": "59a4485e6800656e2d4f964c1e043d7ddeb53a49418fbfdae70d216af151361c",
+            "url": "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx120X-all-10.2.0.tar.gz",
             "format": null,
-            "pinned": false
+            "pinned": true
           }
         },
         "linux": {
           "multiarch": {
             "file": "therock-dist-linux-multiarch-10.2.0.tar.gz",
-            "sha256": "TBD",
-            "url": "TBD",
+            "sha256": "6ac0b54de1a410b9727c37607c4c2cb6b4795c3db0a9b01393bccc8d8d01e87b",
+            "url": "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-linux-multiarch-10.2.0.tar.gz",
             "format": null,
-            "pinned": false
+            "pinned": true
           }
         }
       }
@@ -113,6 +115,7 @@
       "optional": true,
       "install": "file",
       "post_install": null,
+      "skip_if": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11"
@@ -150,6 +153,7 @@
       "optional": false,
       "install": "flatten",
       "post_install": "oidn",
+      "skip_if": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11"
@@ -187,6 +191,7 @@
       "optional": false,
       "install": "members",
       "post_install": null,
+      "skip_if": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11"
@@ -205,26 +210,29 @@
     },
     {
       "name": "optiscaler-opennr",
-      "version": "0.9.4-final",
-      "source": "https://github.com/optiscaler/OptiScaler/releases/tag/v0.9.4",
+      "version": "0.7.1-opennr",
+      "source": "https://github.com/MatheusFerreiraS/OpenNR-OptiScaler/releases/tag/v0.7.1-opennr",
       "commit": null,
       "license": "GPL-3.0-only",
       "target": ".ghost/nvngx",
       "abi": "ngx",
-      "usage": "OptiScaler/OpenNR core (OptiScaler.dll, OpenNrRrRuntime.dll, FSR/XeSS runtimes)",
+      "usage": "OpenNR OptiScaler fork core (OptiScaler.dll, FSR/XeSS runtimes, configs)",
       "optional": true,
       "install": "extract",
       "post_install": null,
+      "skip_if": null,
       "env": {},
-      "proven_on": [],
+      "proven_on": [
+        "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.7.1-opennr hashes)"
+      ],
       "artifacts": {
         "windows": {
           "x64": {
-            "file": "Optiscaler_0.9.4-final.20260718._MM.7z",
-            "sha256": "TBD",
-            "url": "https://github.com/optiscaler/OptiScaler/releases/download/v0.9.4/Optiscaler_0.9.4-final.20260718._MM.7z",
+            "file": "OptiScaler-0.7.1-opennr.zip",
+            "sha256": "a624b85acbfb448798ffe5b8d8d7568c7af047571a36fe32fa3a0e1df2194d14",
+            "url": "https://github.com/MatheusFerreiraS/OpenNR-OptiScaler/releases/download/v0.7.1-opennr/OptiScaler-0.7.1-opennr.zip",
             "format": null,
-            "pinned": false
+            "pinned": true
           }
         }
       }
@@ -232,74 +240,144 @@
     {
       "name": "opennr-rr",
       "version": "0.1.8",
-      "source": "https://github.com/zmodelerlover/OpenNR-Installer/releases",
+      "source": "https://github.com/zmodelerlover/OpenNR-Installer",
       "commit": null,
       "license": "GPL-3.0-or-later",
-      "target": ".ghost/nvngx/opennr-rr",
+      "target": ".ghost/nvngx",
       "abi": "vulkan-1.4",
-      "usage": "OpenNR Ray Reconstruction runtime and per-GFX shader/kernel packs",
+      "usage": "OpenRR ray-reconstruction runtime (OpenNrRrRuntime.dll) and base shader/ACO kernel sets",
       "optional": true,
       "install": "extract",
-      "post_install": null,
+      "post_install": "opennr",
+      "skip_if": null,
       "env": {},
-      "proven_on": [],
+      "proven_on": [
+        "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.1.8 hashes)"
+      ],
       "artifacts": {
         "windows": {
-          "gfx11": {
-            "file": "opennr-rr-0.1.8-gfx11.tar.gz",
-            "sha256": "TBD",
-            "url": "TBD",
+          "x64": {
+            "file": "openrr-0.1.8.zip",
+            "sha256": "5c97d3d7a59cfbd94120a24480be25036fac12c7445dda2a4b6c8c01bf7485c5",
+            "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-0.1.8.zip",
             "format": null,
-            "pinned": false
-          },
-          "gfx12": {
-            "file": "opennr-rr-0.1.8-gfx12.tar.gz",
-            "sha256": "TBD",
-            "url": "TBD",
-            "format": null,
-            "pinned": false
-          }
-        },
-        "linux": {
-          "multiarch": {
-            "file": "opennr-rr-0.1.8-linux.tar.gz",
-            "sha256": "TBD",
-            "url": "TBD",
-            "format": null,
-            "pinned": false
+            "pinned": true
           }
         }
       }
     },
     {
-      "name": "lmxxf-modules",
-      "version": "0.45",
-      "source": "https://github.com/lmxxf/dlss5-on-amd-9070xt-porting",
+      "name": "opennr-rr-gfx11",
+      "version": "0.1.8",
+      "source": "https://github.com/zmodelerlover/OpenNR-Installer",
       "commit": null,
-      "license": "LicenseRef-lmxxf-Upstream",
+      "license": "GPL-3.0-or-later",
       "target": ".ghost/nvngx",
-      "abi": null,
-      "usage": "lmxxf DLSS neural-rendering hsaco modules for RDNA3/RDNA4",
+      "abi": "vulkan-1.4",
+      "usage": "OpenRR per-GFX kernel pack for RDNA3 / gfx11 (opennr-rr/shaders-gfx11)",
       "optional": true,
       "install": "extract",
-      "post_install": null,
+      "post_install": "opennr",
+      "skip_if": null,
       "env": {},
-      "proven_on": [],
+      "proven_on": [
+        "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.1.8 hashes)"
+      ],
       "artifacts": {
         "windows": {
           "gfx11": {
-            "file": "lmxxf-modules-0.45.tar.gz",
-            "sha256": "TBD",
-            "url": "TBD",
+            "file": "openrr-gfx11-0.1.8.zip",
+            "sha256": "96b86bdb2b494715f6d7017287c12ec12a5745ac8edddba602f857749d0a9f94",
+            "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-gfx11-0.1.8.zip",
             "format": null,
-            "pinned": false
-          },
+            "pinned": true
+          }
+        }
+      }
+    },
+    {
+      "name": "opennr-dlssd",
+      "version": "310.9.1",
+      "source": "https://huggingface.co/datasets/zmodelerlover/amd-nr",
+      "commit": null,
+      "license": "LicenseRef-NVIDIA-DLSS",
+      "target": ".ghost/nvngx/opennr-rr",
+      "abi": null,
+      "usage": "NVIDIA nvngx_dlssd.dll 310.9.1 needed by OpenRR to build its network (fetched, never redistributed by Ghost)",
+      "optional": true,
+      "install": "file",
+      "post_install": null,
+      "skip_if": null,
+      "env": {},
+      "proven_on": [
+        "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 310.9.1 hash)"
+      ],
+      "artifacts": {
+        "windows": {
+          "x64": {
+            "file": "nvngx_dlssd.dll",
+            "sha256": "4bc7ea5fcb2f32cf86bc2cb072e8d2860914a0be511cbdcb2fc206c1d9d83b80",
+            "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr-dlssd/310.9.1/nvngx_dlssd.dll",
+            "format": null,
+            "pinned": true
+          }
+        }
+      }
+    },
+    {
+      "name": "lmxxf-runtime",
+      "version": "0.7.0-opennr",
+      "source": "https://github.com/lmxxf/dlss5-on-amd-9070xt-porting",
+      "commit": null,
+      "license": "MIT",
+      "target": ".ghost/nvngx",
+      "abi": null,
+      "usage": "lmxxf DLSS neural-rendering runtime (LmxxfNrRuntime.dll), base hsaco modules and shaders",
+      "optional": true,
+      "install": "extract",
+      "post_install": null,
+      "skip_if": null,
+      "env": {},
+      "proven_on": [
+        "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.7.0-opennr hashes)"
+      ],
+      "artifacts": {
+        "windows": {
+          "x64": {
+            "file": "lmxxf-runtime-0.7.0-opennr.zip",
+            "sha256": "99936fb7ef536000997b3aef5766cef37f787c2b291582ec98b0e30dbddd5943",
+            "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/lmxxf-runtime/0.7.0-opennr/lmxxf-runtime-0.7.0-opennr.zip",
+            "format": null,
+            "pinned": true
+          }
+        }
+      }
+    },
+    {
+      "name": "lmxxf-gfx1200",
+      "version": "0.6.8-opennr",
+      "source": "https://github.com/lmxxf/dlss5-on-amd-9070xt-porting",
+      "commit": null,
+      "license": "MIT",
+      "target": ".ghost/nvngx",
+      "abi": null,
+      "usage": "lmxxf per-GFX hsaco modules for RDNA4 / gfx12 (lmxxf-modules-gfx1200)",
+      "optional": true,
+      "install": "extract",
+      "post_install": null,
+      "skip_if": null,
+      "env": {},
+      "proven_on": [
+        "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.6.8-opennr hashes)"
+      ],
+      "artifacts": {
+        "windows": {
           "gfx12": {
-            "file": "lmxxf-modules-gfx1200-0.45.tar.gz",
-            "sha256": "TBD",
-            "url": "TBD",
+            "file": "lmxxf-gfx1200-0.6.8-opennr.zip",
+            "sha256": "757b1badefe91b7538ba719b41cd52442993350cd45ef192aa69df4916237725",
+            "url": "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/lmxxf-gfx1200/0.6.8-opennr/lmxxf-gfx1200-0.6.8-opennr.zip",
             "format": null,
-            "pinned": false
+            "pinned": true
           }
         }
       }
@@ -316,16 +394,17 @@
       "optional": true,
       "install": "extract",
       "post_install": null,
+      "skip_if": null,
       "env": {},
       "proven_on": [],
       "artifacts": {
         "windows": {
           "x64": {
             "file": "strawberry-perl-5.42.3.1-64bit-portable.zip",
-            "sha256": "TBD",
+            "sha256": "6a081a811781c30aca51dbc036afd93092af91e3297901f02c17043795a10690",
             "url": "https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54231_64bit/strawberry-perl-5.42.3.1-64bit-portable.zip",
             "format": null,
-            "pinned": false
+            "pinned": true
           }
         }
       }
@@ -342,6 +421,7 @@
       "optional": true,
       "install": "flatten",
       "post_install": "doom",
+      "skip_if": null,
       "env": {},
       "proven_on": [],
       "artifacts": {
@@ -368,6 +448,7 @@
       "optional": true,
       "install": "file",
       "post_install": null,
+      "skip_if": null,
       "env": {},
       "proven_on": [],
       "artifacts": {
@@ -394,6 +475,7 @@
       "optional": true,
       "install": "file",
       "post_install": null,
+      "skip_if": null,
       "env": {},
       "proven_on": [],
       "artifacts": {

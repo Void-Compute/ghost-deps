@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 VALID_INSTALL = {"flatten", "extract", "members", "file"}
-VALID_POST = {"zluda", "oidn", "doom", None}
+VALID_POST = {"zluda", "oidn", "doom", "opennr", None}
 VALID_FORMAT = {"zip", "tar.gz", "tar.xz", "7z", "file", None}
 
 
@@ -84,6 +84,8 @@ def validate(manifest: dict, *, strict: bool = False) -> tuple[list[str], list[s
             errors.append(f"{tag}: invalid install '{install}'")
         if dep.get("post_install") not in VALID_POST:
             errors.append(f"{tag}: invalid post_install '{dep.get('post_install')}'")
+        if dep.get("skip_if") not in (None, "system-hip"):
+            errors.append(f"{tag}: invalid skip_if '{dep.get('skip_if')}'")
         if install == "members" and not dep.get("members"):
             errors.append(f"{tag}: install='members' requires members = [...]")
         if not isinstance(dep.get("proven_on", []), list):
@@ -131,6 +133,7 @@ def build_lock(manifest: dict, manifest_name: str, ghost_version: str = "10.9.0"
             "optional": bool(dep.get("optional", False)),
             "install": dep.get("install"),
             "post_install": dep.get("post_install"),
+            "skip_if": dep.get("skip_if"),
             "env": dep.get("env") or {},
             "proven_on": dep.get("proven_on") or [],
             "artifacts": {},
