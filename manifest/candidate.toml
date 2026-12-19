@@ -1,0 +1,57 @@
+# ghost-deps — candidate dependency set (staged, not yet proven)
+#
+# Entries here are proposals. They are never served to Ghost clients as
+# "stable" and must pass docs/promotion.md before being copied to stable.toml.
+# `sha256 = "TBD"` and `url = "TBD"` are expected in this file.
+
+schema = 1
+set = "candidate"
+generated = "2026-12-19"
+
+[[dependency]]
+name = "slang-glslang"
+version = "2026.24.2"
+source = "https://github.com/shader-slang/slang/releases/tag/v2026.24.2"
+license = "Apache-2.0 WITH LLVM-exception"
+target = ".ghost/slang"
+usage = "GLSL -> SPIR-V compiler (slang-glslang.dll) for OptiX backend C"
+install = "members"
+members = ["bin/slang-glslang.dll"]
+flatten_members = true
+optional = false
+check = ["slang-glslang.dll"]
+proven_on = []
+
+[dependency.artifacts.windows]
+x64 = { file = "slang-2026.24.2-windows-x86_64.zip", sha256 = "TBD", url = "https://github.com/shader-slang/slang/releases/download/v2026.24.2/slang-2026.24.2-windows-x86_64.zip" }
+
+[[dependency]]
+name = "doom"
+version = "3.1.1"
+source = "https://github.com/chocolate-doom/chocolate-doom/releases/tag/chocolate-doom-3.1.1"
+license = "GPL-2.0-or-later"
+target = ".ghost/doom"
+usage = "Chocolate Doom easter egg (launch_doom)"
+install = "flatten"
+post_install = "doom"
+optional = true
+check = ["chocolate-doom.exe"]
+proven_on = []
+
+[dependency.artifacts.windows]
+x64 = { file = "chocolate-doom-3.1.1-win64.zip", sha256 = "TBD", url = "https://github.com/chocolate-doom/chocolate-doom/releases/download/chocolate-doom-3.1.1/chocolate-doom-3.1.1-win64.zip" }
+
+[[dependency]]
+name = "perl"
+version = "5.42.3.2"
+source = "https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/tag/SP_54232_64bit"
+license = "Artistic-1.0-Perl OR GPL-1.0-or-later"
+target = ".ghost/perl"
+usage = "Portable Perl runtime for hipify-perl"
+install = "extract"
+optional = true
+check = ["perl/bin/perl.exe"]
+proven_on = []
+
+[dependency.artifacts.windows]
+x64 = { file = "strawberry-perl-5.42.3.2-64bit-portable.zip", sha256 = "TBD", url = "https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54232_64bit/strawberry-perl-5.42.3.2-64bit-portable.zip" }

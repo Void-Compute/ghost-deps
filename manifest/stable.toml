@@ -1,0 +1,269 @@
+# ghost-deps — stable dependency set
+#
+# This file is the runtime source of truth for Ghost's optional third-party
+# payloads. It pins versions, license identifiers, provenance, install targets
+# and per-platform / per-GFX artifact files + SHA-256 hashes.
+#
+# Rules:
+#   - Only promote an entry from candidate.toml to this file after the
+#     promotion workflow (docs/promotion.md) passes on the target GPU.
+#   - `sha256 = "TBD"` means the provenance is not locked yet: Ghost will never
+#     download such an artifact automatically (see tools/ghost_deps.py check).
+#   - `source` is the provenance page. Per-artifact `url` is the download URL.
+#   - `target` is relative to Ghost's portable `.ghost` tree.
+#   - `{target}` inside `env` is replaced with the absolute target directory.
+#
+# Schema and selection rules: docs/manifest-format.md
+
+schema = 1
+set = "stable"
+generated = "2026-12-19"
+
+# ---------------------------------------------------------------------------
+# CUDA translation layer
+# ---------------------------------------------------------------------------
+[[dependency]]
+name = "zluda"
+version = "7-preview.25"
+source = "https://github.com/vosen/ZLUDA/releases/tag/v7-preview.25"
+commit = "e9959efe"
+license = "Apache-2.0"
+target = ".ghost/zluda"
+abi = "cuda-12"
+usage = "CUDA runtime translation layer (nvcuda.dll, zluda.exe, helper libraries)"
+install = "flatten"
+post_install = "zluda"
+optional = false
+check = ["nvcuda.dll", "zluda.exe"]
+proven_on = ["RX 7800 XT / Adrenalin 26.x / Windows 11"]
+
+[dependency.artifacts.windows]
+x64 = { file = "zluda-windows-e9959ef.zip", sha256 = "ac2ab1b6797482c57502900665a07de8dbe68d50fc077533d6df2322ece11149", url = "https://github.com/vosen/ZLUDA/releases/download/v7-preview.25/zluda-windows-e9959ef.zip" }
+
+[dependency.artifacts.linux]
+x64 = { file = "zluda-linux-e9959efe.tar.gz", sha256 = "dfa450736c64dd67d15c0b1d6cac4c293e80b6eb673789a0716c8bc8cd565c12", url = "https://github.com/vosen/ZLUDA/releases/download/v7-preview.25/zluda-linux-e9959efe.tar.gz" }
+
+# ---------------------------------------------------------------------------
+# ROCm / HIP runtime (TheRock distribution)
+# ---------------------------------------------------------------------------
+[[dependency]]
+name = "rocm-core"
+version = "10.2.0"
+source = "https://github.com/ROCm/TheRock/releases/tag/therock-10.2"
+license = "MIT AND Apache-2.0"
+target = ".ghost/rocm"
+abi = "hip-7.17"
+usage = "HIP runtime (amdhip64) and ROCm core runtime for hosts without a system HIP SDK"
+install = "extract"
+optional = true
+env = { HIP_PATH = "{target}", ROCM_PATH = "{target}" }
+check = ["bin/amdhip64.dll"]
+proven_on = []
+
+[dependency.artifacts.windows]
+gfx103X = { file = "therock-dist-windows-gfx103X-all-10.2.0.tar.gz", sha256 = "TBD", url = "TBD" }
+gfx110X = { file = "therock-dist-windows-gfx110X-all-10.2.0.tar.gz", sha256 = "TBD", url = "TBD" }
+gfx1151 = { file = "therock-dist-windows-gfx1151-10.2.0.tar.gz", sha256 = "TBD", url = "TBD" }
+gfx120X = { file = "therock-dist-windows-gfx120X-all-10.2.0.tar.gz", sha256 = "TBD", url = "TBD" }
+
+[dependency.artifacts.linux]
+multiarch = { file = "therock-dist-linux-multiarch-10.2.0.tar.gz", sha256 = "TBD", url = "TBD" }
+
+# ---------------------------------------------------------------------------
+# AMD HIPIFY (Perl script, needs a Perl runtime when invoked)
+# ---------------------------------------------------------------------------
+[[dependency]]
+name = "hipify"
+version = "amd-develop"
+source = "https://github.com/ROCm/HIPIFY"
+license = "MIT"
+target = ".ghost/hipify"
+usage = "AMD HIPIFY Perl converter used by the translate command"
+install = "file"
+dest_filename = "hipify-perl"
+optional = true
+check = ["hipify-perl"]
+proven_on = ["RX 7800 XT / Adrenalin 26.x / Windows 11"]
+
+[dependency.artifacts.windows]
+x64 = { file = "hipify-perl", sha256 = "2c96c2cc625193612bda8f4b7c6bdd10a98cfe399ca74b6a35b64325c3774af9", url = "https://raw.githubusercontent.com/ROCm/HIPIFY/amd-develop/bin/hipify-perl" }
+
+[dependency.artifacts.linux]
+x64 = { file = "hipify-perl", sha256 = "2c96c2cc625193612bda8f4b7c6bdd10a98cfe399ca74b6a35b64325c3774af9", url = "https://raw.githubusercontent.com/ROCm/HIPIFY/amd-develop/bin/hipify-perl" }
+
+# ---------------------------------------------------------------------------
+# Intel Open Image Denoise (OptiX bridge denoiser backend)
+# ---------------------------------------------------------------------------
+[[dependency]]
+name = "oidn"
+version = "2.5.1"
+source = "https://github.com/RenderKit/oidn/releases/tag/v2.5.1"
+license = "Apache-2.0"
+target = ".ghost/zluda/oidn"
+abi = "oidn-2.5"
+usage = "GPU Open Image Denoise backend used by Ghost's OptiX bridge"
+install = "flatten"
+post_install = "oidn"
+optional = false
+check = ["LibOpenImageDenoise.dll"]
+proven_on = ["RX 7800 XT / Adrenalin 26.x / Windows 11"]
+
+[dependency.artifacts.windows]
+x64 = { file = "oidn-2.5.1.x64.windows.zip", sha256 = "f11f91bc072a5e3a564515724cb72ab8fcfbc445c84a84c197ff9b16cc01396f", url = "https://github.com/RenderKit/oidn/releases/download/v2.5.1/oidn-2.5.1.x64.windows.zip" }
+
+[dependency.artifacts.linux]
+x64 = { file = "oidn-2.5.1.x86_64.linux.tar.gz", sha256 = "743c3e2aff8c220d5d70fe6cb970fb3d36f2702d2693c61d1d148e404cf37cd6", url = "https://github.com/RenderKit/oidn/releases/download/v2.5.1/oidn-2.5.1.x86_64.linux.tar.gz" }
+
+# ---------------------------------------------------------------------------
+# Shader-Slang glslang compiler (OptiX backend C runtime compiler)
+# ---------------------------------------------------------------------------
+[[dependency]]
+name = "slang-glslang"
+version = "2026.22.1"
+source = "https://github.com/shader-slang/slang/releases/tag/v2026.22.1"
+license = "Apache-2.0 WITH LLVM-exception"
+target = ".ghost/slang"
+usage = "GLSL -> SPIR-V compiler (slang-glslang.dll) for OptiX backend C"
+install = "members"
+members = ["bin/slang-glslang.dll"]
+flatten_members = true
+optional = false
+check = ["slang-glslang.dll"]
+proven_on = ["RX 7800 XT / Adrenalin 26.x / Windows 11"]
+
+[dependency.artifacts.windows]
+x64 = { file = "slang-2026.22.1-windows-x86_64.zip", sha256 = "e72344f7b0323cec8b039c534caaf4680e7ba629489fc796ea4c7f7adb7deb68", url = "https://github.com/shader-slang/slang/releases/download/v2026.22.1/slang-2026.22.1-windows-x86_64.zip" }
+
+# ---------------------------------------------------------------------------
+# OptiScaler / OpenNR fork (NGX proxy core, FSR/XeSS runtimes; fetched only)
+# ---------------------------------------------------------------------------
+[[dependency]]
+name = "optiscaler-opennr"
+version = "0.9.4-final"
+source = "https://github.com/optiscaler/OptiScaler/releases/tag/v0.9.4"
+license = "GPL-3.0-only"
+target = ".ghost/nvngx"
+abi = "ngx"
+usage = "OptiScaler/OpenNR core (OptiScaler.dll, OpenNrRrRuntime.dll, FSR/XeSS runtimes)"
+install = "extract"
+optional = true
+check = ["OptiScaler.dll", "OpenNrRrRuntime.dll"]
+proven_on = []
+
+[dependency.artifacts.windows]
+x64 = { file = "Optiscaler_0.9.4-final.20260718._MM.7z", sha256 = "TBD", url = "https://github.com/optiscaler/OptiScaler/releases/download/v0.9.4/Optiscaler_0.9.4-final.20260718._MM.7z" }
+
+# ---------------------------------------------------------------------------
+# OpenNR Ray Reconstruction runtime + per-GFX kernel packs
+# ---------------------------------------------------------------------------
+[[dependency]]
+name = "opennr-rr"
+version = "0.1.8"
+source = "https://github.com/zmodelerlover/OpenNR-Installer/releases"
+license = "GPL-3.0-or-later"
+target = ".ghost/nvngx/opennr-rr"
+abi = "vulkan-1.4"
+usage = "OpenNR Ray Reconstruction runtime and per-GFX shader/kernel packs"
+install = "extract"
+prune_variants = true
+optional = true
+check = ["nvngx_dlssd.dll", "shaders"]
+proven_on = []
+
+[dependency.artifacts.windows]
+gfx11 = { file = "opennr-rr-0.1.8-gfx11.tar.gz", sha256 = "TBD", url = "TBD" }
+gfx12 = { file = "opennr-rr-0.1.8-gfx12.tar.gz", sha256 = "TBD", url = "TBD" }
+
+[dependency.artifacts.linux]
+multiarch = { file = "opennr-rr-0.1.8-linux.tar.gz", sha256 = "TBD", url = "TBD" }
+
+# ---------------------------------------------------------------------------
+# lmxxf DLSS-NR modules (per-GFX hsaco bundles; fetched only)
+# ---------------------------------------------------------------------------
+[[dependency]]
+name = "lmxxf-modules"
+version = "0.45"
+source = "https://github.com/lmxxf/dlss5-on-amd-9070xt-porting"
+license = "LicenseRef-lmxxf-Upstream"
+target = ".ghost/nvngx"
+usage = "lmxxf DLSS neural-rendering hsaco modules for RDNA3/RDNA4"
+install = "extract"
+optional = true
+check = ["lmxxf-modules", "lmxxf-modules-gfx1200"]
+proven_on = []
+
+[dependency.artifacts.windows]
+gfx11 = { file = "lmxxf-modules-0.45.tar.gz", sha256 = "TBD", url = "TBD" }
+gfx12 = { file = "lmxxf-modules-gfx1200-0.45.tar.gz", sha256 = "TBD", url = "TBD" }
+
+# ---------------------------------------------------------------------------
+# Strawberry Perl portable (needed only for HIPIFY translation)
+# ---------------------------------------------------------------------------
+[[dependency]]
+name = "perl"
+version = "5.42.3.1"
+source = "https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/tag/SP_54231_64bit"
+license = "Artistic-1.0-Perl OR GPL-1.0-or-later"
+target = ".ghost/perl"
+usage = "Portable Perl runtime for hipify-perl"
+install = "extract"
+optional = true
+check = ["perl/bin/perl.exe"]
+proven_on = []
+
+[dependency.artifacts.windows]
+x64 = { file = "strawberry-perl-5.42.3.1-64bit-portable.zip", sha256 = "TBD", url = "https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54231_64bit/strawberry-perl-5.42.3.1-64bit-portable.zip" }
+
+# ---------------------------------------------------------------------------
+# DOOM easter egg engine + shareware WAD (optional, never required)
+# ---------------------------------------------------------------------------
+[[dependency]]
+name = "doom"
+version = "3.0.1"
+source = "https://github.com/chocolate-doom/chocolate-doom/releases/tag/chocolate-doom-3.0.1"
+license = "GPL-2.0-or-later"
+target = ".ghost/doom"
+usage = "Chocolate Doom easter egg (launch_doom)"
+install = "flatten"
+post_install = "doom"
+optional = true
+check = ["chocolate-doom.exe"]
+proven_on = []
+
+[dependency.artifacts.windows]
+x86 = { file = "chocolate-doom-3.0.1-win32.zip", sha256 = "f038d1db11df5984e9f6a1dd9ff554b7d09554bbc6500c247d7dae67e3dad502", url = "https://github.com/chocolate-doom/chocolate-doom/releases/download/chocolate-doom-3.0.1/chocolate-doom-3.0.1-win32.zip" }
+
+[[dependency]]
+name = "doom-wad"
+version = "1.9"
+source = "https://github.com/Daivuk/PureDOOM"
+license = "LicenseRef-Doom-Shareware"
+target = ".ghost/doom"
+usage = "DOOM1.WAD shareware data file"
+install = "file"
+dest_filename = "DOOM1.WAD"
+optional = true
+check = ["DOOM1.WAD"]
+proven_on = []
+
+[dependency.artifacts.windows]
+x86 = { file = "doom1.wad", sha256 = "1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771", url = "https://raw.githubusercontent.com/Daivuk/PureDOOM/master/doom1.wad" }
+
+# ---------------------------------------------------------------------------
+# Optional ambient music easter egg
+# ---------------------------------------------------------------------------
+[[dependency]]
+name = "music"
+version = "4"
+source = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+license = "LicenseRef-SoundHelix-Sample"
+target = ".ghost/music"
+usage = "Optional ambient track played by the music command"
+install = "file"
+dest_filename = "Ghost_Track_4.mp3"
+optional = true
+check = ["Ghost_Track_4.mp3"]
+proven_on = []
+
+[dependency.artifacts.windows]
+x64 = { file = "Ghost_Track_4.mp3", sha256 = "2cdc23614d64e206cc89916183e3e9555cc483a73a4e4a8e27a21a18929be810", url = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" }
