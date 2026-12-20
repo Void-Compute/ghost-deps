@@ -18,6 +18,7 @@ spec.loader.exec_module(gd)
 
 EXPECTED_DEPS = {
     "zluda",
+    "hipinfo",
     "rocm-core",
     "hipify",
     "oidn",
@@ -72,6 +73,7 @@ class ManifestTests(unittest.TestCase):
         for name, platform, variant in [
             ("zluda", "windows", "x64"),
             ("zluda", "linux", "x64"),
+            ("hipinfo", "windows", "x64"),
             ("oidn", "windows", "x64"),
             ("oidn", "linux", "x64"),
             ("slang-glslang", "windows", "x64"),

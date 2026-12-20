@@ -10,6 +10,7 @@ artifact hashes the runtime verifies before installing.
 | Component | Version | License (SPDX) | Upstream | Optional | Proven on |
 |---|---|---|---|---|---|
 | `zluda` | 7-preview.25 | Apache-2.0 | https://github.com/vosen/ZLUDA/releases/tag/v7-preview.25 | no | RX 7800 XT / Adrenalin 26.x / Windows 11 |
+| `hipinfo` | 10.2.0 | MIT | https://github.com/ROCm/rocm-systems/tree/develop/projects/hip-tests/samples/1_Utils/hipInfo | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (standalone via System32 amdhip64_7.dll) |
 | `rocm-core` | 10.2.0 | MIT AND Apache-2.0 | https://github.com/ROCm/TheRock/releases/tag/therock-10.2 | yes | - |
 | `hipify` | amd-develop | MIT | https://github.com/ROCm/HIPIFY | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 |
 | `oidn` | 2.5.1 | Apache-2.0 | https://github.com/RenderKit/oidn/releases/tag/v2.5.1 | no | RX 7800 XT / Adrenalin 26.x / Windows 11 |
@@ -37,6 +38,19 @@ artifact hashes the runtime verifies before installing.
 - **Artifacts:**
   - `windows.x64` — file `zluda-windows-e9959ef.zip`, SHA-256 `ac2ab1b6797482c57502900665a07de8dbe68d50fc077533d6df2322ece11149`, URL https://github.com/vosen/ZLUDA/releases/download/v7-preview.25/zluda-windows-e9959ef.zip
   - `linux.x64` — file `zluda-linux-e9959efe.tar.gz`, SHA-256 `dfa450736c64dd67d15c0b1d6cac4c293e80b6eb673789a0716c8bc8cd565c12`, URL https://github.com/vosen/ZLUDA/releases/download/v7-preview.25/zluda-linux-e9959efe.tar.gz
+
+### hipinfo 10.2.0
+
+- **License (SPDX):** `MIT`
+- **Copyright:** Copyright (c) Advanced Micro Devices, Inc.
+- **Upstream source:** https://github.com/ROCm/rocm-systems/tree/develop/projects/hip-tests/samples/1_Utils/hipInfo
+- **Commit:** n/a
+- **Ghost target:** `.ghost/hipinfo`
+- **Usage:** Tiny hipInfo probe: identifies the GPU GFX target via the Adrenalin driver's amdhip64*.dll before downloading the full ROCm/HIP runtime
+- **Optional:** yes
+- **Patches:** none
+- **Artifacts:**
+  - `windows.x64` — file `hipInfo.exe`, SHA-256 `a7f55bc2dd97c08d3ccaa29ec56f6af636d5082a080eed1e297164340561eccd`, URL https://raw.githubusercontent.com/Void-Compute/ghost-deps/main/artifacts/hipinfo/hipInfo.exe
 
 ### rocm-core 10.2.0
 

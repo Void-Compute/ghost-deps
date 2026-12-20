@@ -2,7 +2,7 @@
   "lock_version": 1,
   "set": "stable",
   "manifest": "stable.toml",
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "ghost_version": "10.9.0",
   "dependencies": [
     {
@@ -37,6 +37,35 @@
             "file": "zluda-linux-e9959efe.tar.gz",
             "sha256": "dfa450736c64dd67d15c0b1d6cac4c293e80b6eb673789a0716c8bc8cd565c12",
             "url": "https://github.com/vosen/ZLUDA/releases/download/v7-preview.25/zluda-linux-e9959efe.tar.gz",
+            "format": null,
+            "pinned": true
+          }
+        }
+      }
+    },
+    {
+      "name": "hipinfo",
+      "version": "10.2.0",
+      "source": "https://github.com/ROCm/rocm-systems/tree/develop/projects/hip-tests/samples/1_Utils/hipInfo",
+      "commit": null,
+      "license": "MIT",
+      "target": ".ghost/hipinfo",
+      "abi": null,
+      "usage": "Tiny hipInfo probe: identifies the GPU GFX target via the Adrenalin driver's amdhip64*.dll before downloading the full ROCm/HIP runtime",
+      "optional": true,
+      "install": "file",
+      "post_install": null,
+      "skip_if": null,
+      "env": {},
+      "proven_on": [
+        "RX 7800 XT / Adrenalin 26.x / Windows 11 (standalone via System32 amdhip64_7.dll)"
+      ],
+      "artifacts": {
+        "windows": {
+          "x64": {
+            "file": "hipInfo.exe",
+            "sha256": "a7f55bc2dd97c08d3ccaa29ec56f6af636d5082a080eed1e297164340561eccd",
+            "url": "https://raw.githubusercontent.com/Void-Compute/ghost-deps/main/artifacts/hipinfo/hipInfo.exe",
             "format": null,
             "pinned": true
           }

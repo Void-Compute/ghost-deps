@@ -75,7 +75,7 @@ python -m unittest discover -s tests -v
 `sha256 = "TBD"` / `url = "TBD"` entries are explicit "not pinned yet" markers.
 The runtime refuses to download them automatically; `check --strict` reports
 them as promotion-gate errors. As of 2026-12-19 every artifact in
-`manifest/stable.toml` is pinned (12 dependencies, 24/24 artifacts; DOOM/music easter eggs removed) and
+`manifest/stable.toml` is pinned (13 dependencies, 25/25 artifacts; DOOM/music easter eggs removed; includes the tiny `hipinfo` bootstrap probe) and
 `check --strict` passes with zero errors; `candidate.toml` still carries
 unpinned staged versions.
 
