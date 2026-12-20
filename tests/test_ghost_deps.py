@@ -30,6 +30,7 @@ EXPECTED_DEPS = {
     "lmxxf-runtime",
     "lmxxf-gfx1200",
     "perl",
+    "nvrtc",
 }
 
 
@@ -89,6 +90,7 @@ class ManifestTests(unittest.TestCase):
             ("lmxxf-runtime", "windows", "x64"),
             ("lmxxf-gfx1200", "windows", "gfx12"),
             ("perl", "windows", "x64"),
+            ("nvrtc", "windows", "x64"),
             ("rocm-core", "windows", "gfx110X"),
             ("rocm-core", "linux", "multiarch"),
         ]:

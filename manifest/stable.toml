@@ -265,5 +265,28 @@ proven_on = []
 x64 = { file = "strawberry-perl-5.42.3.1-64bit-portable.zip", sha256 = "6a081a811781c30aca51dbc036afd93092af91e3297901f02c17043795a10690", url = "https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54231_64bit/strawberry-perl-5.42.3.1-64bit-portable.zip" }
 
 # ---------------------------------------------------------------------------
+# NVIDIA NVRTC runtime compiler (fetched from upstream PyPI on demand, never bundled)
+# ---------------------------------------------------------------------------
+
+[[dependency]]
+name = "nvrtc"
+version = "12.9.86"
+source = "https://pypi.org/project/nvidia-cuda-nvrtc-cu12/12.9.86/"
+license = "LicenseRef-NVIDIA-Proprietary"
+target = ".ghost/nvrtc"
+abi = "nvrtc-12"
+usage = "NVIDIA NVRTC runtime compiler fetched on demand from upstream PyPI (never bundled by Ghost); wrapped by Ghost's tee shim when the target application ships no NVRTC"
+install = "members"
+members = ["nvidia/cuda_nvrtc/bin/nvrtc64_120_0.dll", "nvidia/cuda_nvrtc/bin/nvrtc-builtins64_129.dll", "nvidia_cuda_nvrtc_cu12-12.9.86.dist-info/licenses/License.txt"]
+flatten_members = true
+post_install = "nvrtc"
+optional = true
+check = ["nvrtc64_112_0.real.dll", "nvrtc-builtins64_129.dll"]
+proven_on = ["RX 7800 XT / Adrenalin 26.x / Windows 11 (upstream wheel 12.9.86, downloaded on demand)"]
+
+[dependency.artifacts.windows]
+x64 = { file = "nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-win_amd64.whl", format = "zip", sha256 = "72972ebdcf504d69462d3bcd67e7b81edd25d0fb85a2c46d3ea3517666636349", url = "https://files.pythonhosted.org/packages/52/de/823919be3b9d0ccbf1f784035423c5f18f4267fb0123558d58b813c6ec86/nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-win_amd64.whl" }
+
+# ---------------------------------------------------------------------------
 # DOOM easter egg engine + shareware WAD (optional, never required)
 # ---------------------------------------------------------------------------

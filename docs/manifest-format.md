@@ -77,6 +77,11 @@ multiarch = { file = "...", sha256 = "...", url = "https://..." }
   `opennr-rr.aco.gfx1200.openrr-d3d12-v1/` → `opennr-rr/aco/gfx1200/openrr-d3d12-v1/`;
   `opennr-rr.shaders-gfx11/` → `opennr-rr/shaders-gfx11/`), while
   `OpenNrRrRuntime.dll` stays at the target root (`.ghost/nvngx`).
+- `nvrtc` - renames an extracted upstream `nvrtc64_120_0.dll` to
+  `nvrtc64_112_0.real.dll` so Ghost's tee shim can wrap it; the matching
+  `nvrtc-builtins64_*.dll` stays beside it and the upstream license text is
+  kept in the target directory. NVRTC is fetched from NVIDIA's PyPI wheel on
+  demand and never bundled in Ghost's release.
 
 ### Runtime conditions
 

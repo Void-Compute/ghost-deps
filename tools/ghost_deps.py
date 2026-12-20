@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 VALID_INSTALL = {"flatten", "extract", "members", "file"}
-VALID_POST = {"zluda", "oidn", "opennr", None}
+VALID_POST = {"zluda", "oidn", "opennr", "nvrtc", None}
 VALID_FORMAT = {"zip", "tar.gz", "tar.xz", "7z", "file", None}
 
 
@@ -226,9 +226,11 @@ def render_notices(manifest: dict) -> str:
         "## NVRTC / NVIDIA binaries",
         "",
         "Ghost does not bundle NVRTC or other NVIDIA proprietary binaries. NVRTC",
-        "is host-provided: Ghost's optional tee wraps an NVRTC already present in the",
-        "target application (or supplied by the user via `GHOST_NVRTC_REAL`).",
-        "See `docs/nvrtc-policy.md`.",
+        "is either host-provided (an NVRTC already present in the target application",
+        "or supplied by the user via `GHOST_NVRTC_REAL`) or fetched on demand from",
+        "the upstream NVIDIA PyPI wheel (never redistributed by Ghost) when the",
+        "target application ships none. Ghost's optional tee wraps the real compiler",
+        "as `nvrtc64_112_0.real.dll` next to its shim. See `docs/nvrtc-policy.md`.",
         "",
     ]
     return "\n".join(out)

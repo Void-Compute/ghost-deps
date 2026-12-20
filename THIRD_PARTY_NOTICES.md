@@ -22,6 +22,7 @@ artifact hashes the runtime verifies before installing.
 | `lmxxf-runtime` | 0.7.0-opennr | MIT | https://github.com/lmxxf/dlss5-on-amd-9070xt-porting | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.7.0-opennr hashes) |
 | `lmxxf-gfx1200` | 0.6.8-opennr | MIT | https://github.com/lmxxf/dlss5-on-amd-9070xt-porting | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.6.8-opennr hashes) |
 | `perl` | 5.42.3.1 | Artistic-1.0-Perl OR GPL-1.0-or-later | https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/tag/SP_54231_64bit | yes | - |
+| `nvrtc` | 12.9.86 | LicenseRef-NVIDIA-Proprietary | https://pypi.org/project/nvidia-cuda-nvrtc-cu12/12.9.86/ | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (upstream wheel 12.9.86, downloaded on demand) |
 
 ## Component details
 
@@ -206,9 +207,24 @@ artifact hashes the runtime verifies before installing.
 - **Artifacts:**
   - `windows.x64` — file `strawberry-perl-5.42.3.1-64bit-portable.zip`, SHA-256 `6a081a811781c30aca51dbc036afd93092af91e3297901f02c17043795a10690`, URL https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54231_64bit/strawberry-perl-5.42.3.1-64bit-portable.zip
 
+### nvrtc 12.9.86
+
+- **License (SPDX):** `LicenseRef-NVIDIA-Proprietary`
+- **Copyright:** See upstream project and bundled license files
+- **Upstream source:** https://pypi.org/project/nvidia-cuda-nvrtc-cu12/12.9.86/
+- **Commit:** n/a
+- **Ghost target:** `.ghost/nvrtc`
+- **Usage:** NVIDIA NVRTC runtime compiler fetched on demand from upstream PyPI (never bundled by Ghost); wrapped by Ghost's tee shim when the target application ships no NVRTC
+- **Optional:** yes
+- **Patches:** none
+- **Artifacts:**
+  - `windows.x64` — file `nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-win_amd64.whl`, SHA-256 `72972ebdcf504d69462d3bcd67e7b81edd25d0fb85a2c46d3ea3517666636349`, URL https://files.pythonhosted.org/packages/52/de/823919be3b9d0ccbf1f784035423c5f18f4267fb0123558d58b813c6ec86/nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-win_amd64.whl
+
 ## NVRTC / NVIDIA binaries
 
 Ghost does not bundle NVRTC or other NVIDIA proprietary binaries. NVRTC
-is host-provided: Ghost's optional tee wraps an NVRTC already present in the
-target application (or supplied by the user via `GHOST_NVRTC_REAL`).
-See `docs/nvrtc-policy.md`.
+is either host-provided (an NVRTC already present in the target application
+or supplied by the user via `GHOST_NVRTC_REAL`) or fetched on demand from
+the upstream NVIDIA PyPI wheel (never redistributed by Ghost) when the
+target application ships none. Ghost's optional tee wraps the real compiler
+as `nvrtc64_112_0.real.dll` next to its shim. See `docs/nvrtc-policy.md`.

@@ -472,6 +472,35 @@
           }
         }
       }
+    },
+    {
+      "name": "nvrtc",
+      "version": "12.9.86",
+      "source": "https://pypi.org/project/nvidia-cuda-nvrtc-cu12/12.9.86/",
+      "commit": null,
+      "license": "LicenseRef-NVIDIA-Proprietary",
+      "target": ".ghost/nvrtc",
+      "abi": "nvrtc-12",
+      "usage": "NVIDIA NVRTC runtime compiler fetched on demand from upstream PyPI (never bundled by Ghost); wrapped by Ghost's tee shim when the target application ships no NVRTC",
+      "optional": true,
+      "install": "members",
+      "post_install": "nvrtc",
+      "skip_if": null,
+      "env": {},
+      "proven_on": [
+        "RX 7800 XT / Adrenalin 26.x / Windows 11 (upstream wheel 12.9.86, downloaded on demand)"
+      ],
+      "artifacts": {
+        "windows": {
+          "x64": {
+            "file": "nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-win_amd64.whl",
+            "sha256": "72972ebdcf504d69462d3bcd67e7b81edd25d0fb85a2c46d3ea3517666636349",
+            "url": "https://files.pythonhosted.org/packages/52/de/823919be3b9d0ccbf1f784035423c5f18f4267fb0123558d58b813c6ec86/nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-win_amd64.whl",
+            "format": "zip",
+            "pinned": true
+          }
+        }
+      }
     }
   ]
 }
