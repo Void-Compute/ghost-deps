@@ -51,9 +51,13 @@ check = ["bin"]
 proven_on = []
 
 [dependency.artifacts.windows]
+gfx101X = { file = "therock-dist-windows-gfx101X-dgpu-10.2.0.tar.gz", sha256 = "9975d24dbb0c3f80b34052ea1a1089fe4dfa0ab90115755a7c919d1f9008dacf", url = "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx101X-dgpu-10.2.0.tar.gz" }
 gfx103X = { file = "therock-dist-windows-gfx103X-all-10.2.0.tar.gz", sha256 = "c24043260f4890bbab3dbd922dc9f7e0910f05d359d293dfbfaf9d2cdbf789a5", url = "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx103X-all-10.2.0.tar.gz" }
 gfx110X = { file = "therock-dist-windows-gfx110X-all-10.2.0.tar.gz", sha256 = "c83ed503b77ab8aa72116d5c9236cdec387d2c7ebf4dbde8bcd90676f7e458e1", url = "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx110X-all-10.2.0.tar.gz" }
+gfx1150 = { file = "therock-dist-windows-gfx1150-10.2.0.tar.gz", sha256 = "56b063a660383c638937cbe13ece5ba1c9858a19d10f10e21aa028b7755a08e3", url = "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx1150-10.2.0.tar.gz" }
 gfx1151 = { file = "therock-dist-windows-gfx1151-10.2.0.tar.gz", sha256 = "aced4ff1733a08992140de463276512b27fb4ec0d4602a5e50e91fabd36df109", url = "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx1151-10.2.0.tar.gz" }
+gfx1152 = { file = "therock-dist-windows-gfx1152-10.2.0.tar.gz", sha256 = "3d63c978a875d5020150e08e61debbf5197470cb234bc168ca6859f4b5e1aa0f", url = "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx1152-10.2.0.tar.gz" }
+gfx1153 = { file = "therock-dist-windows-gfx1153-10.2.0.tar.gz", sha256 = "1768bc5e0fd594e570f1867edccd642fc0084de8073d5a218cbded9bff240b4a", url = "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx1153-10.2.0.tar.gz" }
 gfx120X = { file = "therock-dist-windows-gfx120X-all-10.2.0.tar.gz", sha256 = "59a4485e6800656e2d4f964c1e043d7ddeb53a49418fbfdae70d216af151361c", url = "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx120X-all-10.2.0.tar.gz" }
 
 [dependency.artifacts.linux]
@@ -158,7 +162,10 @@ check = ["OpenNrRrRuntime.dll", "opennr-rr/shaders"]
 proven_on = ["RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.1.8 hashes)"]
 
 [dependency.artifacts.windows]
-x64 = { file = "openrr-0.1.8.zip", sha256 = "5c97d3d7a59cfbd94120a24480be25036fac12c7445dda2a4b6c8c01bf7485c5", url = "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-0.1.8.zip" }
+# Base runtime + shaders + RDNA4 ACO kernels (gfx1200/gfx1201). On RDNA3/RDNA3.5
+# (gfx11 family) Ghost also installs opennr-rr-gfx11 below.
+gfx11 = { file = "openrr-0.1.8.zip", sha256 = "5c97d3d7a59cfbd94120a24480be25036fac12c7445dda2a4b6c8c01bf7485c5", url = "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-0.1.8.zip" }
+gfx12 = { file = "openrr-0.1.8.zip", sha256 = "5c97d3d7a59cfbd94120a24480be25036fac12c7445dda2a4b6c8c01bf7485c5", url = "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-0.1.8.zip" }
 
 [[dependency]]
 name = "opennr-rr-gfx11"
@@ -239,56 +246,3 @@ x64 = { file = "strawberry-perl-5.42.3.1-64bit-portable.zip", sha256 = "6a081a81
 # ---------------------------------------------------------------------------
 # DOOM easter egg engine + shareware WAD (optional, never required)
 # ---------------------------------------------------------------------------
-
-[[dependency]]
-name = "doom"
-version = "3.0.1"
-source = "https://github.com/chocolate-doom/chocolate-doom/releases/tag/chocolate-doom-3.0.1"
-license = "GPL-2.0-or-later"
-target = ".ghost/doom"
-usage = "Chocolate Doom easter egg (launch_doom)"
-install = "flatten"
-post_install = "doom"
-optional = true
-check = ["chocolate-doom.exe"]
-proven_on = []
-
-[dependency.artifacts.windows]
-x86 = { file = "chocolate-doom-3.0.1-win32.zip", sha256 = "f038d1db11df5984e9f6a1dd9ff554b7d09554bbc6500c247d7dae67e3dad502", url = "https://github.com/chocolate-doom/chocolate-doom/releases/download/chocolate-doom-3.0.1/chocolate-doom-3.0.1-win32.zip" }
-
-[[dependency]]
-name = "doom-wad"
-version = "1.9"
-source = "https://github.com/Daivuk/PureDOOM"
-license = "LicenseRef-Doom-Shareware"
-target = ".ghost/doom"
-usage = "DOOM1.WAD shareware data file"
-install = "file"
-dest_filename = "DOOM1.WAD"
-optional = true
-check = ["DOOM1.WAD"]
-proven_on = []
-
-[dependency.artifacts.windows]
-x86 = { file = "doom1.wad", sha256 = "1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771", url = "https://raw.githubusercontent.com/Daivuk/PureDOOM/master/doom1.wad" }
-
-# ---------------------------------------------------------------------------
-# Optional ambient music easter egg
-# ---------------------------------------------------------------------------
-
-[[dependency]]
-name = "music"
-version = "4"
-source = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
-license = "LicenseRef-SoundHelix-Sample"
-target = ".ghost/music"
-usage = "Optional ambient track played by the music command"
-install = "file"
-dest_filename = "Ghost_Track_4.mp3"
-optional = true
-check = ["Ghost_Track_4.mp3"]
-proven_on = []
-
-[dependency.artifacts.windows]
-x64 = { file = "Ghost_Track_4.mp3", sha256 = "2cdc23614d64e206cc89916183e3e9555cc483a73a4e4a8e27a21a18929be810", url = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" }
-

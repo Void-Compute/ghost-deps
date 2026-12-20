@@ -72,7 +72,6 @@ multiarch = { file = "...", sha256 = "...", url = "https://..." }
 `post_install` hooks:
 - `zluda` — flatten mode: promotes the largest `nvcuda.dll` / `zluda.exe` to target root.
 - `oidn` — flatten mode: copies the largest `OpenImageDenoise.dll` to `LibOpenImageDenoise.dll` and sibling DLLs next to it.
-- `doom` — flatten mode: promotes `chocolate-doom.exe` to target root.
 - `opennr` — moves OpenNR payload folders into Ghost's layout:
   `opennr-rr.<rest>/` → `opennr-rr/<rest with dots as folders>/` (e.g.
   `opennr-rr.aco.gfx1200.openrr-d3d12-v1/` → `opennr-rr/aco/gfx1200/openrr-d3d12-v1/`;

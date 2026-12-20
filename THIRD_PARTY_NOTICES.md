@@ -21,9 +21,6 @@ artifact hashes the runtime verifies before installing.
 | `lmxxf-runtime` | 0.7.0-opennr | MIT | https://github.com/lmxxf/dlss5-on-amd-9070xt-porting | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.7.0-opennr hashes) |
 | `lmxxf-gfx1200` | 0.6.8-opennr | MIT | https://github.com/lmxxf/dlss5-on-amd-9070xt-porting | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.6.8-opennr hashes) |
 | `perl` | 5.42.3.1 | Artistic-1.0-Perl OR GPL-1.0-or-later | https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/tag/SP_54231_64bit | yes | - |
-| `doom` | 3.0.1 | GPL-2.0-or-later | https://github.com/chocolate-doom/chocolate-doom/releases/tag/chocolate-doom-3.0.1 | yes | - |
-| `doom-wad` | 1.9 | LicenseRef-Doom-Shareware | https://github.com/Daivuk/PureDOOM | yes | - |
-| `music` | 4 | LicenseRef-SoundHelix-Sample | https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3 | yes | - |
 
 ## Component details
 
@@ -52,9 +49,13 @@ artifact hashes the runtime verifies before installing.
 - **Optional:** yes
 - **Patches:** none
 - **Artifacts:**
+  - `windows.gfx101X` — file `therock-dist-windows-gfx101X-dgpu-10.2.0.tar.gz`, SHA-256 `9975d24dbb0c3f80b34052ea1a1089fe4dfa0ab90115755a7c919d1f9008dacf`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx101X-dgpu-10.2.0.tar.gz
   - `windows.gfx103X` — file `therock-dist-windows-gfx103X-all-10.2.0.tar.gz`, SHA-256 `c24043260f4890bbab3dbd922dc9f7e0910f05d359d293dfbfaf9d2cdbf789a5`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx103X-all-10.2.0.tar.gz
   - `windows.gfx110X` — file `therock-dist-windows-gfx110X-all-10.2.0.tar.gz`, SHA-256 `c83ed503b77ab8aa72116d5c9236cdec387d2c7ebf4dbde8bcd90676f7e458e1`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx110X-all-10.2.0.tar.gz
+  - `windows.gfx1150` — file `therock-dist-windows-gfx1150-10.2.0.tar.gz`, SHA-256 `56b063a660383c638937cbe13ece5ba1c9858a19d10f10e21aa028b7755a08e3`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx1150-10.2.0.tar.gz
   - `windows.gfx1151` — file `therock-dist-windows-gfx1151-10.2.0.tar.gz`, SHA-256 `aced4ff1733a08992140de463276512b27fb4ec0d4602a5e50e91fabd36df109`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx1151-10.2.0.tar.gz
+  - `windows.gfx1152` — file `therock-dist-windows-gfx1152-10.2.0.tar.gz`, SHA-256 `3d63c978a875d5020150e08e61debbf5197470cb234bc168ca6859f4b5e1aa0f`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx1152-10.2.0.tar.gz
+  - `windows.gfx1153` — file `therock-dist-windows-gfx1153-10.2.0.tar.gz`, SHA-256 `1768bc5e0fd594e570f1867edccd642fc0084de8073d5a218cbded9bff240b4a`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx1153-10.2.0.tar.gz
   - `windows.gfx120X` — file `therock-dist-windows-gfx120X-all-10.2.0.tar.gz`, SHA-256 `59a4485e6800656e2d4f964c1e043d7ddeb53a49418fbfdae70d216af151361c`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx120X-all-10.2.0.tar.gz
   - `linux.multiarch` — file `therock-dist-linux-multiarch-10.2.0.tar.gz`, SHA-256 `6ac0b54de1a410b9727c37607c4c2cb6b4795c3db0a9b01393bccc8d8d01e87b`, URL https://stable.repo.amd.com/rocm/core/tarball/therock-dist-linux-multiarch-10.2.0.tar.gz
 
@@ -123,7 +124,8 @@ artifact hashes the runtime verifies before installing.
 - **Optional:** yes
 - **Patches:** none
 - **Artifacts:**
-  - `windows.x64` — file `openrr-0.1.8.zip`, SHA-256 `5c97d3d7a59cfbd94120a24480be25036fac12c7445dda2a4b6c8c01bf7485c5`, URL https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-0.1.8.zip
+  - `windows.gfx11` — file `openrr-0.1.8.zip`, SHA-256 `5c97d3d7a59cfbd94120a24480be25036fac12c7445dda2a4b6c8c01bf7485c5`, URL https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-0.1.8.zip
+  - `windows.gfx12` — file `openrr-0.1.8.zip`, SHA-256 `5c97d3d7a59cfbd94120a24480be25036fac12c7445dda2a4b6c8c01bf7485c5`, URL https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/openrr/0.1.8/openrr-0.1.8.zip
 
 ### opennr-rr-gfx11 0.1.8
 
@@ -189,45 +191,6 @@ artifact hashes the runtime verifies before installing.
 - **Patches:** none
 - **Artifacts:**
   - `windows.x64` — file `strawberry-perl-5.42.3.1-64bit-portable.zip`, SHA-256 `6a081a811781c30aca51dbc036afd93092af91e3297901f02c17043795a10690`, URL https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54231_64bit/strawberry-perl-5.42.3.1-64bit-portable.zip
-
-### doom 3.0.1
-
-- **License (SPDX):** `GPL-2.0-or-later`
-- **Copyright:** See upstream project and bundled license files
-- **Upstream source:** https://github.com/chocolate-doom/chocolate-doom/releases/tag/chocolate-doom-3.0.1
-- **Commit:** n/a
-- **Ghost target:** `.ghost/doom`
-- **Usage:** Chocolate Doom easter egg (launch_doom)
-- **Optional:** yes
-- **Patches:** none
-- **Artifacts:**
-  - `windows.x86` — file `chocolate-doom-3.0.1-win32.zip`, SHA-256 `f038d1db11df5984e9f6a1dd9ff554b7d09554bbc6500c247d7dae67e3dad502`, URL https://github.com/chocolate-doom/chocolate-doom/releases/download/chocolate-doom-3.0.1/chocolate-doom-3.0.1-win32.zip
-
-### doom-wad 1.9
-
-- **License (SPDX):** `LicenseRef-Doom-Shareware`
-- **Copyright:** See upstream project and bundled license files
-- **Upstream source:** https://github.com/Daivuk/PureDOOM
-- **Commit:** n/a
-- **Ghost target:** `.ghost/doom`
-- **Usage:** DOOM1.WAD shareware data file
-- **Optional:** yes
-- **Patches:** none
-- **Artifacts:**
-  - `windows.x86` — file `doom1.wad`, SHA-256 `1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771`, URL https://raw.githubusercontent.com/Daivuk/PureDOOM/master/doom1.wad
-
-### music 4
-
-- **License (SPDX):** `LicenseRef-SoundHelix-Sample`
-- **Copyright:** See upstream project and bundled license files
-- **Upstream source:** https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3
-- **Commit:** n/a
-- **Ghost target:** `.ghost/music`
-- **Usage:** Optional ambient track played by the music command
-- **Optional:** yes
-- **Patches:** none
-- **Artifacts:**
-  - `windows.x64` — file `Ghost_Track_4.mp3`, SHA-256 `2cdc23614d64e206cc89916183e3e9555cc483a73a4e4a8e27a21a18929be810`, URL https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3
 
 ## NVRTC / NVIDIA binaries
 

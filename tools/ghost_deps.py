@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 VALID_INSTALL = {"flatten", "extract", "members", "file"}
-VALID_POST = {"zluda", "oidn", "doom", "opennr", None}
+VALID_POST = {"zluda", "oidn", "opennr", None}
 VALID_FORMAT = {"zip", "tar.gz", "tar.xz", "7z", "file", None}
 
 

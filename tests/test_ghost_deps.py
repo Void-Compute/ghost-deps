@@ -29,9 +29,6 @@ EXPECTED_DEPS = {
     "lmxxf-runtime",
     "lmxxf-gfx1200",
     "perl",
-    "doom",
-    "doom-wad",
-    "music",
 }
 
 
@@ -78,9 +75,13 @@ class ManifestTests(unittest.TestCase):
             ("oidn", "windows", "x64"),
             ("oidn", "linux", "x64"),
             ("slang-glslang", "windows", "x64"),
-            ("doom", "windows", "x86"),
+            ("rocm-core", "windows", "gfx101X"),
+            ("rocm-core", "windows", "gfx1150"),
+            ("rocm-core", "windows", "gfx1152"),
+            ("rocm-core", "windows", "gfx1153"),
             ("optiscaler-opennr", "windows", "x64"),
-            ("opennr-rr", "windows", "x64"),
+            ("opennr-rr", "windows", "gfx11"),
+            ("opennr-rr", "windows", "gfx12"),
             ("opennr-rr-gfx11", "windows", "gfx11"),
             ("opennr-dlssd", "windows", "x64"),
             ("lmxxf-runtime", "windows", "x64"),
@@ -95,7 +96,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_rocm_has_per_gfx_artifacts(self):
         rocm = next(d for d in self.stable["dependency"] if d["name"] == "rocm-core")
-        self.assertEqual(set(rocm["artifacts"]["windows"]), {"gfx103X", "gfx110X", "gfx1151", "gfx120X"})
+        self.assertEqual(set(rocm["artifacts"]["windows"]), {"gfx101X", "gfx103X", "gfx110X", "gfx1150", "gfx1151", "gfx1152", "gfx1153", "gfx120X"})
         self.assertIn("multiarch", rocm["artifacts"]["linux"])
 
     def test_lock_roundtrip_and_verify(self):
