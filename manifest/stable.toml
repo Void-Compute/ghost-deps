@@ -55,6 +55,45 @@ proven_on = ["RX 7800 XT / Adrenalin 26.x / Windows 11 (standalone via System32 
 x64 = { file = "hipInfo.exe", sha256 = "a7f55bc2dd97c08d3ccaa29ec56f6af636d5082a080eed1e297164340561eccd", url = "https://raw.githubusercontent.com/Void-Compute/ghost-deps/main/artifacts/hipinfo/hipInfo.exe" }
 
 # ---------------------------------------------------------------------------
+# Portable 7-Zip (fetched only when no system 7-Zip is installed)
+# ---------------------------------------------------------------------------
+
+[[dependency]]
+name = "7zip"
+version = "26.06"
+source = "https://github.com/ip7z/7zip/releases/tag/26.06"
+license = "LGPL-2.1-or-later"
+target = ".ghost/7zip"
+usage = "Portable 7-Zip console (7zr.exe) fetched on demand when no system 7-Zip is installed"
+install = "file"
+dest_filename = "7zr.exe"
+min_rocm = "none"
+optional = true
+skip_if = "system-7zip"
+check = ["7zr.exe"]
+proven_on = ["RX 7800 XT / Adrenalin 26.x / Windows 11 (portable extraction test)"]
+
+[dependency.artifacts.windows]
+x64 = { file = "7zr.exe", sha256 = "e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc", url = "https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe" }
+
+[[dependency]]
+name = "7zip-extra"
+version = "26.06"
+source = "https://github.com/ip7z/7zip/releases/tag/26.06"
+license = "LGPL-2.1-or-later"
+target = ".ghost/7zip"
+usage = "Portable 7-Zip x64 console + DLLs (7za.exe) from the official extra pack; fallback extractor for tar/zip/7z when Windows tar.exe or system 7-Zip is unavailable"
+install = "extract"
+min_rocm = "none"
+optional = true
+skip_if = "system-7zip"
+check = ["x64/7za.exe"]
+proven_on = ["RX 7800 XT / Adrenalin 26.x / Windows 11 (7zr + extra pack extraction test)"]
+
+[dependency.artifacts.windows]
+x64 = { file = "7z2606-extra.7z", format = "7z", sha256 = "396c180f12d2247c24b0b1fcd482c6fc2a2700f61211ffede1061dd971f5e104", url = "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-extra.7z" }
+
+# ---------------------------------------------------------------------------
 # ROCm / HIP runtime (TheRock distribution)
 # ---------------------------------------------------------------------------
 

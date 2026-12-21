@@ -11,6 +11,8 @@ artifact hashes the runtime verifies before installing.
 |---|---|---|---|---|---|
 | `zluda` | 7-preview.25 | Apache-2.0 | https://github.com/vosen/ZLUDA/releases/tag/v7-preview.25 | no | RX 7800 XT / Adrenalin 26.x / Windows 11 |
 | `hipinfo` | 10.2.0 | MIT | https://github.com/ROCm/rocm-systems/tree/develop/projects/hip-tests/samples/1_Utils/hipInfo | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (standalone via System32 amdhip64_7.dll) |
+| `7zip` | 26.06 | LGPL-2.1-or-later | https://github.com/ip7z/7zip/releases/tag/26.06 | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (portable extraction test) |
+| `7zip-extra` | 26.06 | LGPL-2.1-or-later | https://github.com/ip7z/7zip/releases/tag/26.06 | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 (7zr + extra pack extraction test) |
 | `rocm-core` | 10.2.0 | MIT AND Apache-2.0 | https://github.com/ROCm/TheRock/releases/tag/therock-10.2 | yes | - |
 | `hipify` | amd-develop | MIT | https://github.com/ROCm/HIPIFY | yes | RX 7800 XT / Adrenalin 26.x / Windows 11 |
 | `oidn` | 2.5.1 | Apache-2.0 | https://github.com/RenderKit/oidn/releases/tag/v2.5.1 | no | RX 7800 XT / Adrenalin 26.x / Windows 11 |
@@ -56,6 +58,36 @@ artifact hashes the runtime verifies before installing.
 - **Patches:** none
 - **Artifacts:**
   - `windows.x64` — file `hipInfo.exe`, SHA-256 `a7f55bc2dd97c08d3ccaa29ec56f6af636d5082a080eed1e297164340561eccd`, URL https://raw.githubusercontent.com/Void-Compute/ghost-deps/main/artifacts/hipinfo/hipInfo.exe
+
+### 7zip 26.06
+
+- **License (SPDX):** `LGPL-2.1-or-later`
+- **Copyright:** See upstream project and bundled license files
+- **Upstream source:** https://github.com/ip7z/7zip/releases/tag/26.06
+- **Commit:** n/a
+- **Ghost target:** `.ghost/7zip`
+- **Minimum ROCm/HIP:** `none`
+- **Minimum Windows build:** n/a
+- **Usage:** Portable 7-Zip console (7zr.exe) fetched on demand when no system 7-Zip is installed
+- **Optional:** yes
+- **Patches:** none
+- **Artifacts:**
+  - `windows.x64` — file `7zr.exe`, SHA-256 `e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc`, URL https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe
+
+### 7zip-extra 26.06
+
+- **License (SPDX):** `LGPL-2.1-or-later`
+- **Copyright:** See upstream project and bundled license files
+- **Upstream source:** https://github.com/ip7z/7zip/releases/tag/26.06
+- **Commit:** n/a
+- **Ghost target:** `.ghost/7zip`
+- **Minimum ROCm/HIP:** `none`
+- **Minimum Windows build:** n/a
+- **Usage:** Portable 7-Zip x64 console + DLLs (7za.exe) from the official extra pack; fallback extractor for tar/zip/7z when Windows tar.exe or system 7-Zip is unavailable
+- **Optional:** yes
+- **Patches:** none
+- **Artifacts:**
+  - `windows.x64` — file `7z2606-extra.7z`, SHA-256 `396c180f12d2247c24b0b1fcd482c6fc2a2700f61211ffede1061dd971f5e104`, URL https://github.com/ip7z/7zip/releases/download/26.06/7z2606-extra.7z
 
 ### rocm-core 10.2.0
 

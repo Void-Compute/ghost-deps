@@ -93,6 +93,14 @@ multiarch = { file = "...", sha256 = "...", url = "https://..." }
   `system-hip`. If system ROCm is below `10.2.0` (e.g. 6.4.2 or 7.2), Ghost
   does **not** skip `rocm-core`: it fetches ROCm 10.2.0 into `.ghost/rocm`
   and overrides `HIP_PATH`/`ROCM_PATH` for the Ghost run.
+- `skip_if = "system-7zip"`: used by the portable `7zip` and `7zip-extra`
+  dependencies. If 7-Zip is found in `Program Files\7-Zip`,
+  `Program Files (x86)\7-Zip`, or on `PATH`, both entries are
+  `present-system` and nothing is downloaded. Otherwise Ghost fetches the
+  standalone `7zr.exe` first, then the official `7z2606-extra.7z` pack and
+  extracts it with `7zr.exe` into `.ghost/7zip/x64/` (`7za.exe` + DLLs), used
+  as the fallback extractor for `.tar.gz`/`.tar.xz`/`.zip`/`.7z` artifacts
+  when Windows `tar.exe` is unavailable.
 - `min_rocm`: declared minimum ROCm/HIP version per dependency (`"none"` when
   the dependency is ROCm-independent). Exposed in `ghost deps status/json` and
   used to list exactly which dependencies/features are missing when the active

@@ -84,7 +84,7 @@ def validate(manifest: dict, *, strict: bool = False) -> tuple[list[str], list[s
             errors.append(f"{tag}: invalid install '{install}'")
         if dep.get("post_install") not in VALID_POST:
             errors.append(f"{tag}: invalid post_install '{dep.get('post_install')}'")
-        if dep.get("skip_if") not in (None, "system-hip"):
+        if dep.get("skip_if") not in (None, "system-hip", "system-7zip"):
             errors.append(f"{tag}: invalid skip_if '{dep.get('skip_if')}'")
         min_rocm = dep.get("min_rocm")
         if min_rocm is not None and not (min_rocm == "none" or re.match(r"^\d+\.\d+(?:\.\d+)?$", str(min_rocm))):

@@ -31,6 +31,8 @@ EXPECTED_DEPS = {
     "lmxxf-gfx1200",
     "perl",
     "nvrtc",
+    "7zip",
+    "7zip-extra",
 }
 
 
@@ -91,6 +93,8 @@ class ManifestTests(unittest.TestCase):
             ("lmxxf-gfx1200", "windows", "gfx12"),
             ("perl", "windows", "x64"),
             ("nvrtc", "windows", "x64"),
+            ("7zip", "windows", "x64"),
+            ("7zip-extra", "windows", "x64"),
             ("rocm-core", "windows", "gfx110X"),
             ("rocm-core", "linux", "multiarch"),
         ]:
@@ -112,8 +116,12 @@ class ManifestTests(unittest.TestCase):
         by_name = {d["name"]: d["min_rocm"] for d in self.stable["dependency"]}
         for name in ("zluda", "rocm-core", "oidn", "optiscaler-opennr", "opennr-rr", "opennr-rr-gfx11", "opennr-dlssd", "lmxxf-runtime", "lmxxf-gfx1200"):
             self.assertEqual(by_name[name], "10.2.0", f"{name} min_rocm")
-        for name in ("hipinfo", "hipify", "slang-glslang", "perl", "nvrtc"):
+        for name in ("hipinfo", "hipify", "slang-glslang", "perl", "nvrtc", "7zip", "7zip-extra"):
             self.assertEqual(by_name[name], "none", f"{name} min_rocm")
+        z = {d["name"]: d for d in self.stable["dependency"]}
+        self.assertEqual(z["7zip"].get("skip_if"), "system-7zip")
+        self.assertEqual(z["7zip-extra"].get("skip_if"), "system-7zip")
+        self.assertEqual(z["7zip-extra"]["artifacts"]["windows"]["x64"].get("format"), "7z")
 
     def test_lock_roundtrip_and_verify(self):
         lock = gd.build_lock(self.stable, "stable.toml")
