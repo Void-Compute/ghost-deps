@@ -9,7 +9,7 @@ rather than aborting the bootstrap where possible.
 | Windows 10/11 x64 | OS baseline | unsupported |
 | Administrator token (optional) | writing System32 stubs, HKLM Vulkan registration | warn; use `run as Administrator` for full install |
 | AMD Vulkan driver (AMDVLK / Adrenalin) | RTX ray tracing via Vulkan | RT unavailable; capability report flags `vk_rt=false` |
-| AMD HIP runtime (`amdhip64*.dll`) or `rocm-core` dep | HIP/CUDA interop, chip detection | warning; HIP-dependent paths unavailable |
+| AMD HIP runtime (`amdhip64*.dll`) or `rocm-core` dep | HIP/CUDA interop, chip detection | Minimum ROCm 10.2.0. Windows 11: system below 10.2 triggers on-demand fetch of ROCm 10.2.0 into `.ghost/rocm` and `HIP_PATH` override. Windows 10: max available is legacy HIP SDK 6.4.2 (system-provided); ROCm 10.2-only features are disabled and a warning is printed before launch. |
 | MSVC Build Tools (`cl.exe`, vcvars64.bat) | compiling Ghost's embedded payload stubs at first run | critical payload rebuild skipped with diagnostics; existing compiled `.ghost` payloads still load |
 | PowerShell + WMI/CIM | GPU/driver discovery fallback | capabilities degrade to Vulkan/HIP-only reports |
 | Python 3 (system) | NVML stub helper generation (`generate_nvml_stub`) | nvml stub build skipped with warning |
