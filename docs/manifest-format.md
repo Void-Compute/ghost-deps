@@ -27,7 +27,9 @@ usage = "..."                              # human description
 install = "extract"                        # flatten | extract | members | file
 post_install = "..."                       # optional: zluda | oidn | doom
 optional = true                            # missing/failed optional deps only warn
-skip_if = "system-hip"                     # optional: skip artifact when probe already found a system HIP runtime (status present-system)
+skip_if = "system-hip"                     # optional: skip artifact only when system HIP meets Ghost's minimum ROCm version
+min_rocm = "10.2.0"                        # optional: minimum ROCm/HIP version this dependency needs ("none" = independent)
+min_windows_build = 22000                  # optional: minimum Windows build (22000 = Windows 11; Win10 max ROCm is HIP SDK 6.4.2)
 prune_variants = false                     # remove non-selected variant paths (below)
 prune_paths = { gfx11 = ["shaders-gfx11"], gfx12 = ["shaders-gfx12"] }  # optional
 check = ["bin/amdhip64.dll"]               # files under target proving an installed copy
@@ -85,10 +87,20 @@ multiarch = { file = "...", sha256 = "...", url = "https://..." }
 
 ### Runtime conditions
 
-- `skip_if = "system-hip"`: if the capability probe found a system HIP
-  runtime (`amdhip64*.dll`), the artifact is not downloaded; status is
-  `present-system` with provenance `system-hip`. `rocm-core` uses this so a
-  host that already has the HIP SDK does not fetch a multi-gigabyte tarball.
+- `skip_if = "system-hip"`: honored only when the capability probe found a
+  system HIP runtime (`amdhip64*.dll`) whose ROCm marketing version meets
+  Ghost's minimum (`10.2.0`). Status is then `present-system` with provenance
+  `system-hip`. If system ROCm is below `10.2.0` (e.g. 6.4.2 or 7.2), Ghost
+  does **not** skip `rocm-core`: it fetches ROCm 10.2.0 into `.ghost/rocm`
+  and overrides `HIP_PATH`/`ROCM_PATH` for the Ghost run.
+- `min_rocm`: declared minimum ROCm/HIP version per dependency (`"none"` when
+  the dependency is ROCm-independent). Exposed in `ghost deps status/json` and
+  used to list exactly which dependencies/features are missing when the active
+  ROCm is older than required.
+- `min_windows_build`: Windows-only OS gate. `rocm-core` 10.2.0 sets
+  `22000` (Windows 11); on Windows 10 the artifact is marked `unavailable`
+  instead of downloading an unsupported pack, because the maximum available
+  for Windows 10 is legacy HIP SDK 6.4.2 (system-provided).
 - A single-variant artifact is only chosen as a fallback when the GFX target
   is unknown. With a known GFX target, a pack for a different family (for
   example `opennr-rr-gfx11` on a gfx12 card) is not selected.

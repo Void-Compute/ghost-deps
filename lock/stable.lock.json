@@ -18,6 +18,8 @@
       "install": "flatten",
       "post_install": "zluda",
       "skip_if": null,
+      "min_rocm": "10.2.0",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11"
@@ -56,6 +58,8 @@
       "install": "file",
       "post_install": null,
       "skip_if": null,
+      "min_rocm": "none",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11 (standalone via System32 amdhip64_7.dll)"
@@ -80,11 +84,13 @@
       "license": "MIT AND Apache-2.0",
       "target": ".ghost/rocm",
       "abi": "hip-7.17",
-      "usage": "TheRock/ROCm 10.2.0 runtime distribution (HIP runtime + tools) for hosts without a system HIP SDK",
+      "usage": "TheRock/ROCm 10.2.0 runtime distribution (HIP runtime + tools) fetched into .ghost when system ROCm is below 10.2.0; requires Windows 11 (build 22000+), Windows 10 max is HIP SDK 6.4.2",
       "optional": true,
       "install": "extract",
       "post_install": null,
       "skip_if": "system-hip",
+      "min_rocm": "10.2.0",
+      "min_windows_build": 22000,
       "env": {
         "HIP_PATH": "{target}",
         "ROCM_PATH": "{target}"
@@ -173,6 +179,8 @@
       "install": "file",
       "post_install": null,
       "skip_if": null,
+      "min_rocm": "none",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11"
@@ -211,6 +219,8 @@
       "install": "flatten",
       "post_install": "oidn",
       "skip_if": null,
+      "min_rocm": "10.2.0",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11"
@@ -249,6 +259,8 @@
       "install": "members",
       "post_install": null,
       "skip_if": null,
+      "min_rocm": "none",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11"
@@ -278,6 +290,8 @@
       "install": "extract",
       "post_install": null,
       "skip_if": null,
+      "min_rocm": "10.2.0",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.7.1-opennr hashes)"
@@ -307,6 +321,8 @@
       "install": "extract",
       "post_install": "opennr",
       "skip_if": null,
+      "min_rocm": "10.2.0",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.1.8 hashes)"
@@ -343,6 +359,8 @@
       "install": "extract",
       "post_install": "opennr",
       "skip_if": null,
+      "min_rocm": "10.2.0",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.1.8 hashes)"
@@ -372,6 +390,8 @@
       "install": "file",
       "post_install": null,
       "skip_if": null,
+      "min_rocm": "10.2.0",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 310.9.1 hash)"
@@ -401,6 +421,8 @@
       "install": "extract",
       "post_install": null,
       "skip_if": null,
+      "min_rocm": "10.2.0",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.7.0-opennr hashes)"
@@ -430,6 +452,8 @@
       "install": "extract",
       "post_install": null,
       "skip_if": null,
+      "min_rocm": "10.2.0",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.6.8-opennr hashes)"
@@ -459,6 +483,8 @@
       "install": "extract",
       "post_install": null,
       "skip_if": null,
+      "min_rocm": "none",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [],
       "artifacts": {
@@ -486,6 +512,8 @@
       "install": "members",
       "post_install": "nvrtc",
       "skip_if": null,
+      "min_rocm": "none",
+      "min_windows_build": null,
       "env": {},
       "proven_on": [
         "RX 7800 XT / Adrenalin 26.x / Windows 11 (upstream wheel 12.9.86, downloaded on demand)"

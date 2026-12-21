@@ -86,6 +86,12 @@ def validate(manifest: dict, *, strict: bool = False) -> tuple[list[str], list[s
             errors.append(f"{tag}: invalid post_install '{dep.get('post_install')}'")
         if dep.get("skip_if") not in (None, "system-hip"):
             errors.append(f"{tag}: invalid skip_if '{dep.get('skip_if')}'")
+        min_rocm = dep.get("min_rocm")
+        if min_rocm is not None and not (min_rocm == "none" or re.match(r"^\d+\.\d+(?:\.\d+)?$", str(min_rocm))):
+            errors.append(f"{tag}: invalid min_rocm '{min_rocm}' (use 'none' or a version like '10.2.0')")
+        mwb = dep.get("min_windows_build")
+        if mwb is not None and (not isinstance(mwb, int) or isinstance(mwb, bool) or mwb <= 0):
+            errors.append(f"{tag}: invalid min_windows_build '{mwb}'")
         if install == "members" and not dep.get("members"):
             errors.append(f"{tag}: install='members' requires members = [...]")
         if not isinstance(dep.get("proven_on", []), list):
@@ -134,6 +140,8 @@ def build_lock(manifest: dict, manifest_name: str, ghost_version: str = "10.9.0"
             "install": dep.get("install"),
             "post_install": dep.get("post_install"),
             "skip_if": dep.get("skip_if"),
+            "min_rocm": dep.get("min_rocm"),
+            "min_windows_build": dep.get("min_windows_build"),
             "env": dep.get("env") or {},
             "proven_on": dep.get("proven_on") or [],
             "artifacts": {},
@@ -170,6 +178,9 @@ def verify_lock(manifest: dict, lock: dict) -> list[str]:
             continue
         if m[name].get("version") != l[name].get("version"):
             problems.append(f"{name}: version mismatch ({l[name].get('version')} != {m[name].get('version')})")
+        for key in ("min_rocm", "min_windows_build"):
+            if m[name].get(key) != l[name].get(key):
+                problems.append(f"{name}: {key} mismatch ({l[name].get(key)} != {m[name].get(key)})")
         for platform, variant, art in artifact_entries(m[name]):
             lent = ((l[name].get("artifacts") or {}).get(platform) or {}).get(variant)
             if not lent:
@@ -212,6 +223,8 @@ def render_notices(manifest: dict) -> str:
             f"- **Upstream source:** {dep.get('source')}",
             f"- **Commit:** {dep.get('commit', 'n/a')}",
             f"- **Ghost target:** `{dep.get('target')}`",
+            f"- **Minimum ROCm/HIP:** `{dep.get('min_rocm', 'unspecified')}`",
+            f"- **Minimum Windows build:** {dep.get('min_windows_build', 'n/a')}",
             f"- **Usage:** {dep.get('usage', 'n/a')}",
             f"- **Optional:** {'yes' if dep.get('optional') else 'no'}",
             f"- **Patches:** {', '.join(dep.get('patches') or []) or 'none'}",

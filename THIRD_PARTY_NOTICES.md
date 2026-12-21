@@ -33,6 +33,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/vosen/ZLUDA/releases/tag/v7-preview.25
 - **Commit:** e9959efe
 - **Ghost target:** `.ghost/zluda`
+- **Minimum ROCm/HIP:** `10.2.0`
+- **Minimum Windows build:** n/a
 - **Usage:** CUDA runtime translation layer (nvcuda.dll, zluda.exe, helper libraries)
 - **Optional:** no
 - **Patches:** none
@@ -47,6 +49,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/ROCm/rocm-systems/tree/develop/projects/hip-tests/samples/1_Utils/hipInfo
 - **Commit:** n/a
 - **Ghost target:** `.ghost/hipinfo`
+- **Minimum ROCm/HIP:** `none`
+- **Minimum Windows build:** n/a
 - **Usage:** Tiny hipInfo probe: identifies the GPU GFX target via the Adrenalin driver's amdhip64*.dll before downloading the full ROCm/HIP runtime
 - **Optional:** yes
 - **Patches:** none
@@ -60,7 +64,9 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/ROCm/TheRock/releases/tag/therock-10.2
 - **Commit:** n/a
 - **Ghost target:** `.ghost/rocm`
-- **Usage:** TheRock/ROCm 10.2.0 runtime distribution (HIP runtime + tools) for hosts without a system HIP SDK
+- **Minimum ROCm/HIP:** `10.2.0`
+- **Minimum Windows build:** 22000
+- **Usage:** TheRock/ROCm 10.2.0 runtime distribution (HIP runtime + tools) fetched into .ghost when system ROCm is below 10.2.0; requires Windows 11 (build 22000+), Windows 10 max is HIP SDK 6.4.2
 - **Optional:** yes
 - **Patches:** none
 - **Artifacts:**
@@ -81,6 +87,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/ROCm/HIPIFY
 - **Commit:** n/a
 - **Ghost target:** `.ghost/hipify`
+- **Minimum ROCm/HIP:** `none`
+- **Minimum Windows build:** n/a
 - **Usage:** AMD HIPIFY Perl converter used by the translate command
 - **Optional:** yes
 - **Patches:** none
@@ -95,6 +103,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/RenderKit/oidn/releases/tag/v2.5.1
 - **Commit:** n/a
 - **Ghost target:** `.ghost/zluda/oidn`
+- **Minimum ROCm/HIP:** `10.2.0`
+- **Minimum Windows build:** n/a
 - **Usage:** GPU Open Image Denoise backend used by Ghost's OptiX bridge
 - **Optional:** no
 - **Patches:** none
@@ -109,6 +119,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/shader-slang/slang/releases/tag/v2026.22.1
 - **Commit:** n/a
 - **Ghost target:** `.ghost/slang`
+- **Minimum ROCm/HIP:** `none`
+- **Minimum Windows build:** n/a
 - **Usage:** GLSL -> SPIR-V compiler (slang-glslang.dll) for OptiX backend C
 - **Optional:** no
 - **Patches:** none
@@ -122,6 +134,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/MatheusFerreiraS/OpenNR-OptiScaler/releases/tag/v0.7.1-opennr
 - **Commit:** n/a
 - **Ghost target:** `.ghost/nvngx`
+- **Minimum ROCm/HIP:** `10.2.0`
+- **Minimum Windows build:** n/a
 - **Usage:** OpenNR OptiScaler fork core (OptiScaler.dll, FSR/XeSS runtimes, configs)
 - **Optional:** yes
 - **Patches:** none
@@ -135,6 +149,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/zmodelerlover/OpenNR-Installer
 - **Commit:** n/a
 - **Ghost target:** `.ghost/nvngx`
+- **Minimum ROCm/HIP:** `10.2.0`
+- **Minimum Windows build:** n/a
 - **Usage:** OpenRR ray-reconstruction runtime (OpenNrRrRuntime.dll) and base shader/ACO kernel sets
 - **Optional:** yes
 - **Patches:** none
@@ -149,6 +165,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/zmodelerlover/OpenNR-Installer
 - **Commit:** n/a
 - **Ghost target:** `.ghost/nvngx`
+- **Minimum ROCm/HIP:** `10.2.0`
+- **Minimum Windows build:** n/a
 - **Usage:** OpenRR per-GFX kernel pack for RDNA3 / gfx11 (opennr-rr/shaders-gfx11)
 - **Optional:** yes
 - **Patches:** none
@@ -162,6 +180,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://huggingface.co/datasets/zmodelerlover/amd-nr
 - **Commit:** n/a
 - **Ghost target:** `.ghost/nvngx/opennr-rr`
+- **Minimum ROCm/HIP:** `10.2.0`
+- **Minimum Windows build:** n/a
 - **Usage:** NVIDIA nvngx_dlssd.dll 310.9.1 needed by OpenRR to build its network (fetched, never redistributed by Ghost)
 - **Optional:** yes
 - **Patches:** none
@@ -175,6 +195,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/lmxxf/dlss5-on-amd-9070xt-porting
 - **Commit:** n/a
 - **Ghost target:** `.ghost/nvngx`
+- **Minimum ROCm/HIP:** `10.2.0`
+- **Minimum Windows build:** n/a
 - **Usage:** lmxxf DLSS neural-rendering runtime (LmxxfNrRuntime.dll), base hsaco modules and shaders
 - **Optional:** yes
 - **Patches:** none
@@ -188,6 +210,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/lmxxf/dlss5-on-amd-9070xt-porting
 - **Commit:** n/a
 - **Ghost target:** `.ghost/nvngx`
+- **Minimum ROCm/HIP:** `10.2.0`
+- **Minimum Windows build:** n/a
 - **Usage:** lmxxf per-GFX hsaco modules for RDNA4 / gfx12 (lmxxf-modules-gfx1200)
 - **Optional:** yes
 - **Patches:** none
@@ -201,6 +225,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/tag/SP_54231_64bit
 - **Commit:** n/a
 - **Ghost target:** `.ghost/perl`
+- **Minimum ROCm/HIP:** `none`
+- **Minimum Windows build:** n/a
 - **Usage:** Portable Perl runtime for hipify-perl
 - **Optional:** yes
 - **Patches:** none
@@ -214,6 +240,8 @@ artifact hashes the runtime verifies before installing.
 - **Upstream source:** https://pypi.org/project/nvidia-cuda-nvrtc-cu12/12.9.86/
 - **Commit:** n/a
 - **Ghost target:** `.ghost/nvrtc`
+- **Minimum ROCm/HIP:** `none`
+- **Minimum Windows build:** n/a
 - **Usage:** NVIDIA NVRTC runtime compiler fetched on demand from upstream PyPI (never bundled by Ghost); wrapped by Ghost's tee shim when the target application ships no NVRTC
 - **Optional:** yes
 - **Patches:** none

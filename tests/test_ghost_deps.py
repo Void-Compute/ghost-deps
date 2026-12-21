@@ -102,6 +102,18 @@ class ManifestTests(unittest.TestCase):
         rocm = next(d for d in self.stable["dependency"] if d["name"] == "rocm-core")
         self.assertEqual(set(rocm["artifacts"]["windows"]), {"gfx101X", "gfx103X", "gfx110X", "gfx1150", "gfx1151", "gfx1152", "gfx1153", "gfx120X"})
         self.assertIn("multiarch", rocm["artifacts"]["linux"])
+        self.assertEqual(rocm.get("min_rocm"), "10.2.0")
+        self.assertEqual(rocm.get("min_windows_build"), 22000)
+
+    def test_every_dependency_declares_min_rocm(self):
+        for dep in self.stable["dependency"]:
+            self.assertIn("min_rocm", dep, f"{dep['name']} missing min_rocm")
+            self.assertTrue(dep["min_rocm"] == "none" or gd.re.match(r"^\d+\.\d+(?:\.\d+)?$", dep["min_rocm"]))
+        by_name = {d["name"]: d["min_rocm"] for d in self.stable["dependency"]}
+        for name in ("zluda", "rocm-core", "oidn", "optiscaler-opennr", "opennr-rr", "opennr-rr-gfx11", "opennr-dlssd", "lmxxf-runtime", "lmxxf-gfx1200"):
+            self.assertEqual(by_name[name], "10.2.0", f"{name} min_rocm")
+        for name in ("hipinfo", "hipify", "slang-glslang", "perl", "nvrtc"):
+            self.assertEqual(by_name[name], "none", f"{name} min_rocm")
 
     def test_lock_roundtrip_and_verify(self):
         lock = gd.build_lock(self.stable, "stable.toml")

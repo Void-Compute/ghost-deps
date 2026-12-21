@@ -12,6 +12,7 @@ generated = "2026-12-20"
 
 [[dependency]]
 name = "zluda"
+min_rocm = "10.2.0"
 version = "7-preview.25"
 source = "https://github.com/vosen/ZLUDA/releases/tag/v7-preview.25"
 commit = "e9959efe"
@@ -37,6 +38,7 @@ x64 = { file = "zluda-linux-e9959efe.tar.gz", sha256 = "dfa450736c64dd67d15c0b1d
 
 [[dependency]]
 name = "hipinfo"
+min_rocm = "none"
 version = "10.2.0"
 source = "https://github.com/ROCm/rocm-systems/tree/develop/projects/hip-tests/samples/1_Utils/hipInfo"
 license = "MIT"
@@ -58,15 +60,17 @@ x64 = { file = "hipInfo.exe", sha256 = "a7f55bc2dd97c08d3ccaa29ec56f6af636d5082a
 
 [[dependency]]
 name = "rocm-core"
+min_rocm = "10.2.0"
 version = "10.2.0"
 source = "https://github.com/ROCm/TheRock/releases/tag/therock-10.2"
 license = "MIT AND Apache-2.0"
 target = ".ghost/rocm"
 abi = "hip-7.17"
-usage = "TheRock/ROCm 10.2.0 runtime distribution (HIP runtime + tools) for hosts without a system HIP SDK"
+usage = "TheRock/ROCm 10.2.0 runtime distribution (HIP runtime + tools) fetched into .ghost when system ROCm is below 10.2.0; requires Windows 11 (build 22000+), Windows 10 max is HIP SDK 6.4.2"
 install = "extract"
 optional = true
 skip_if = "system-hip"
+min_windows_build = 22000
 env = { HIP_PATH = "{target}", ROCM_PATH = "{target}" }
 check = ["bin"]
 proven_on = []
@@ -86,6 +90,7 @@ multiarch = { file = "therock-dist-linux-multiarch-10.2.0.tar.gz", sha256 = "6ac
 
 [[dependency]]
 name = "hipify"
+min_rocm = "none"
 version = "amd-develop"
 source = "https://github.com/ROCm/HIPIFY"
 license = "MIT"
@@ -109,6 +114,7 @@ x64 = { file = "hipify-perl", sha256 = "2c96c2cc625193612bda8f4b7c6bdd10a98cfe39
 
 [[dependency]]
 name = "oidn"
+min_rocm = "10.2.0"
 version = "2.5.1"
 source = "https://github.com/RenderKit/oidn/releases/tag/v2.5.1"
 license = "Apache-2.0"
@@ -133,6 +139,7 @@ x64 = { file = "oidn-2.5.1.x86_64.linux.tar.gz", sha256 = "743c3e2aff8c220d5d70f
 
 [[dependency]]
 name = "slang-glslang"
+min_rocm = "none"
 version = "2026.22.1"
 source = "https://github.com/shader-slang/slang/releases/tag/v2026.22.1"
 license = "Apache-2.0 WITH LLVM-exception"
@@ -154,6 +161,7 @@ x64 = { file = "slang-2026.22.1-windows-x86_64.zip", sha256 = "e72344f7b0323cec8
 
 [[dependency]]
 name = "optiscaler-opennr"
+min_rocm = "10.2.0"
 version = "0.7.1-opennr"
 source = "https://github.com/MatheusFerreiraS/OpenNR-OptiScaler/releases/tag/v0.7.1-opennr"
 license = "GPL-3.0-only"
@@ -170,6 +178,7 @@ x64 = { file = "OptiScaler-0.7.1-opennr.zip", sha256 = "a624b85acbfb448798ffe5b8
 
 [[dependency]]
 name = "opennr-rr"
+min_rocm = "10.2.0"
 version = "0.1.8"
 source = "https://github.com/zmodelerlover/OpenNR-Installer"
 license = "GPL-3.0-or-later"
@@ -190,6 +199,7 @@ gfx12 = { file = "openrr-0.1.8.zip", sha256 = "5c97d3d7a59cfbd94120a24480be25036
 
 [[dependency]]
 name = "opennr-rr-gfx11"
+min_rocm = "10.2.0"
 version = "0.1.8"
 source = "https://github.com/zmodelerlover/OpenNR-Installer"
 license = "GPL-3.0-or-later"
@@ -207,6 +217,7 @@ gfx11 = { file = "openrr-gfx11-0.1.8.zip", sha256 = "96b86bdb2b494715f6d7017287c
 
 [[dependency]]
 name = "opennr-dlssd"
+min_rocm = "10.2.0"
 version = "310.9.1"
 source = "https://huggingface.co/datasets/zmodelerlover/amd-nr"
 license = "LicenseRef-NVIDIA-DLSS"
@@ -223,6 +234,7 @@ x64 = { file = "nvngx_dlssd.dll", sha256 = "4bc7ea5fcb2f32cf86bc2cb072e8d2860914
 
 [[dependency]]
 name = "lmxxf-runtime"
+min_rocm = "10.2.0"
 version = "0.7.0-opennr"
 source = "https://github.com/lmxxf/dlss5-on-amd-9070xt-porting"
 license = "MIT"
@@ -237,6 +249,7 @@ proven_on = ["RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.
 x64 = { file = "lmxxf-runtime-0.7.0-opennr.zip", sha256 = "99936fb7ef536000997b3aef5766cef37f787c2b291582ec98b0e30dbddd5943", url = "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/lmxxf-runtime/0.7.0-opennr/lmxxf-runtime-0.7.0-opennr.zip" }
 [[dependency]]
 name = "lmxxf-gfx1200"
+min_rocm = "10.2.0"
 version = "0.6.8-opennr"
 source = "https://github.com/lmxxf/dlss5-on-amd-9070xt-porting"
 license = "MIT"
@@ -251,6 +264,7 @@ proven_on = ["RX 7800 XT / Adrenalin 26.x / Windows 11 (local payload matches 0.
 gfx12 = { file = "lmxxf-gfx1200-0.6.8-opennr.zip", sha256 = "757b1badefe91b7538ba719b41cd52442993350cd45ef192aa69df4916237725", url = "https://huggingface.co/datasets/zmodelerlover/amd-nr/resolve/main/lmxxf-gfx1200/0.6.8-opennr/lmxxf-gfx1200-0.6.8-opennr.zip" }
 [[dependency]]
 name = "perl"
+min_rocm = "none"
 version = "5.42.3.1"
 source = "https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/tag/SP_54231_64bit"
 license = "Artistic-1.0-Perl OR GPL-1.0-or-later"
@@ -270,6 +284,7 @@ x64 = { file = "strawberry-perl-5.42.3.1-64bit-portable.zip", sha256 = "6a081a81
 
 [[dependency]]
 name = "nvrtc"
+min_rocm = "none"
 version = "12.9.86"
 source = "https://pypi.org/project/nvidia-cuda-nvrtc-cu12/12.9.86/"
 license = "LicenseRef-NVIDIA-Proprietary"
